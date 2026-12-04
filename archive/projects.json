@@ -1,5 +1,41 @@
 [
   {
+    "slug": "tampere-dual-tft-dashboard",
+    "title": "Tampere Dual-TFT Dashboard",
+    "category": "Embedded",
+    "status": "Prototype",
+    "purpose": "A wall-mounted ESP32-S3 prototype for bus departures, weather, and electricity prices.",
+    "stack": [
+      "ESP32-S3",
+      "Arduino",
+      "ST7735",
+      "Digitransit",
+      "Wi-Fi OTA"
+    ],
+    "components": [
+      "Two landscape TFTs",
+      "Rotary encoder and buttons",
+      "ESP32-S3",
+      "USB-powered enclosure"
+    ],
+    "gaps": [
+      "Battery power",
+      "Integrated haptics",
+      "Compact enclosure",
+      "Custom PCB"
+    ],
+    "banner": "/banners/tampere-dual-tft-dashboard.webp",
+    "repo": "https://github.com/Ace-Alch/tampere-dual-tft-dashboard",
+    "demo": "/work/tampere-dual-tft-dashboard/#assembly",
+    "presentation": {
+      "style": "instrument",
+      "name": "Embedded dashboard",
+      "headline": "Bus, weather, and electricity on two wall-mounted displays.",
+      "focus": "Explore the first prototype and see how it was wired and programmed.",
+      "label": "Rotate the assembly"
+    }
+  },
+  {
     "slug": "MasterThesis2026",
     "title": "CyberCity",
     "category": "Energy and control",

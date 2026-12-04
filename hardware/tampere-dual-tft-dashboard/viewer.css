@@ -1,0 +1,44 @@
+.assembly-viewer {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #293849;
+  border-radius: 18px;
+  background: radial-gradient(ellipse at 55% 40%, #182a43, #0b111c 75%);
+  color: #ebf4ff;
+}
+.assembly-viewer model-viewer {
+  width: 100%;
+  height: clamp(340px, 55vw, 600px);
+  display: block;
+}
+.assembly-viewer [slot="poster"] {
+  display: grid;
+  height: 100%;
+  place-items: center;
+  pointer-events: none;
+}
+.assembly-viewer [slot="poster"] img {
+  width: min(94%, 520px);
+  height: 96%;
+  object-fit: contain;
+}
+.assembly-controls {
+  padding: .8rem 1rem 1rem;
+  display: flex;
+  gap: .55rem;
+  flex-wrap: wrap;
+  align-items: center;
+  border-top: 1px solid #293849;
+}
+.assembly-controls button {
+  border: 1px solid #4d627b;
+  border-radius: 2rem;
+  padding: .45rem .8rem;
+  background: #162538;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.assembly-controls button:focus-visible { outline: 2px solid #6bddff; outline-offset: 3px; }
+.assembly-controls span { font-size: .88rem; color: #c4d5e7; margin-left: .3rem; }
+.assembly-controls [role="status"]:empty { display: none; }

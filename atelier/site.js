@@ -38,7 +38,7 @@
   const hero = document.querySelector('.story-hero');
   const firstSection = document.querySelector('.story-section');
   const links = hero?.querySelector('.story-links');
-  if (!match || !links || !firstSection) return;
+  if (!match || !links || !firstSection || hero.hasAttribute("data-static-story")) return;
 
   const element = (tag, text, className) => {
     const node = document.createElement(tag);

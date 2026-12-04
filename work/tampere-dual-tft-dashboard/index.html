@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c0f12">
+<title>Tampere Dual-TFT Dashboard — Mehdi Moallemkolaei</title>
+<meta name="description" content="A wall-mounted ESP32-S3 prototype for bus departures, weather, and electricity prices.">
+<meta property="og:title" content="Tampere Dual-TFT Dashboard — Mehdi Moallemkolaei">
+<meta property="og:description" content="A wall-mounted ESP32-S3 prototype for bus departures, weather, and electricity prices.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ace-alch.github.io/banners/tampere-dual-tft-dashboard.webp">
+<link rel="canonical" href="https://ace-alch.github.io/work/tampere-dual-tft-dashboard/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/atelier/site.css">
+<link rel="stylesheet" href="/banners/shared.css">
+<link rel="stylesheet" href="/hardware/tampere-dual-tft-dashboard/viewer.css">
+<script defer src="/atelier/site.js"></script>
+<script type="module" src="/hardware/tampere-dual-tft-dashboard/model-viewer.min.js"></script>
+<script type="module" src="/hardware/tampere-dual-tft-dashboard/viewer.js"></script>
+<style>
+#assembly {scroll-margin-top: 85px}
+.dashboard-gallery {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}
+.dashboard-gallery figure {margin:0}
+.dashboard-gallery img {display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;background:#182541}
+.dashboard-gallery .portrait img {aspect-ratio:4/5;object-position:50% 70%}
+.dashboard-gallery figcaption {margin-top:8px;font-size:.86rem;color:#c1cada}
+@media(max-width:540px){.dashboard-gallery{grid-template-columns:1fr}}
+</style>
+</head>
+<body id="top"><a class="skip" href="#main">Skip to content</a><div class="progress" aria-hidden="true"></div><div class="background" aria-hidden="true"><canvas id="field"></canvas></div><header class="site-nav"><a class="brand" href="/" aria-label="Mehdi Moallemkolaei home"><span class="brand-mark">MM</span><span>MEHDI<br>MOALLEMKOLAEI</span></a><nav class="nav-links" aria-label="Main navigation"><a href="/#projects">Work</a><a class="nav-about" href="/#about">About</a><a class="nav-contact" href="/#contact">Let’s talk ↗</a></nav></header>
+<main id="main">
+<section class="story-hero" data-static-story>
+  <div class="breadcrumbs"><a href="/">HOME</a> / <a href="/#projects">PROJECTS</a> / EMBEDDED</div>
+  <p class="eyebrow">HARDWARE PROTOTYPE</p>
+  <h1>Tampere Dual-TFT Dashboard</h1>
+  <p class="story-lede">A wall-mounted ESP32-S3 prototype for bus departures, weather, and electricity prices.</p>
+  <dl class="story-meta"><div><dt>Field</dt><dd>Embedded systems</dd></div><div><dt>Tools</dt><dd>ESP32-S3 · Arduino · SPI TFT</dd></div><div><dt>Format</dt><dd>First physical prototype</dd></div></dl>
+  <div class="story-links"><a class="pill primary" href="https://github.com/Ace-Alch/tampere-dual-tft-dashboard">Repository &amp; build instructions ↗</a><a class="pill" href="#assembly">Rotate the 3D assembly ↓</a></div>
+</section>
+<div class="story-visual shared-banner"><img src="/banners/tampere-dual-tft-dashboard.webp" alt="Tampere Dual-TFT Dashboard, a light enclosure with two screens and a rotary control" width="2100" height="750" fetchpriority="high"></div>
+<p class="visual-caption">Assembly illustration based on the physical prototype.</p>
+<div class="section" style="padding-top:25px;padding-bottom:0">
+  <section class="story-section reveal">
+    <div><h2>One glance,<br>two displays.</h2></div>
+    <div><p>I wanted a wall display that answers three questions before I leave home. When is the next bus? What’s the weather doing? When is electricity cheaper?</p>
+    <p>The upper TFT provides the overview. The lower TFT follows the selected page and gives me a departure list, hourly weather, or a more detailed price chart. The knob and two buttons control both screens.</p></div>
+  </section>
+  <section class="story-section" id="assembly">
+    <div><h2>Rotate the<br>assembly.</h2></div>
+    <div><p>A photo-based reconstruction of the first prototype. Both TFTs show static sample graphics.</p>
+<div class="assembly-viewer">
+      <model-viewer src="/hardware/tampere-dual-tft-dashboard/dashboard.glb" alt="Ivory enclosure with two landscape TFTs, a rotary control and two buttons"
+        camera-controls touch-action="pan-y" interaction-prompt="none"
+        camera-orbit="24deg 74deg 115%" shadow-intensity="0.6">
+        <div slot="poster"><img src="/hardware/tampere-dual-tft-dashboard/assembly-preview.webp" alt=""></div>
+      </model-viewer>
+      <div class="assembly-controls">
+        <button type="button" disabled data-orbit="0deg 90deg 115%">Front</button>
+        <button type="button" disabled data-orbit="180deg 82deg 115%">Back</button>
+        <button type="button" disabled data-orbit="24deg 74deg 115%">Reset view</button>
+        <span>Drag to rotate. Scroll or pinch to zoom.</span>
+        <span role="status"></span>
+      </div>
+    </div>
+    <div class="story-links"><a class="text-link" href="/hardware/tampere-dual-tft-dashboard/dashboard.glb">Download the GLB model ↗</a></div></div>
+  </section>
+  <section class="story-section reveal">
+    <div><h2>From the bench<br>to the wall.</h2></div>
+    <div><p>The first version ran on a small OLED. Moving to a color TFT meant isolating display wiring and initialization problems. I tried gesture and potentiometer controls, then returned to the physical knob and buttons. Debouncing and grouping encoder detents made page changes more predictable.</p>
+    <p>Two matching TFTs gave details their own screen. I split the firmware into modules and moved API requests away from the render loop. The price feed checks the response and keeps the last usable data while it retries. Once the device was mounted, Wi-Fi firmware uploads made revisions easier.</p>
+    <div class="dashboard-gallery">
+      <figure><img src="/hardware/tampere-dual-tft-dashboard/tft-bringup.webp" alt="ESP32-S3 connected to a single TFT on the workbench" loading="lazy"><figcaption>Early single-TFT bring-up</figcaption></figure>
+      <figure><img src="/hardware/tampere-dual-tft-dashboard/case-fitting.webp" alt="Open enclosure with mounted display and rotary circuit boards" loading="lazy"><figcaption>Fitting the controls and display modules</figcaption></figure>
+      <figure class="portrait"><img src="/hardware/tampere-dual-tft-dashboard/prototype-weather.webp" alt="Assembled dashboard with current and hourly weather" loading="lazy"><figcaption>Weather on the mounted prototype</figcaption></figure>
+      <figure class="portrait"><img src="/hardware/tampere-dual-tft-dashboard/prototype-price.webp" alt="Assembled dashboard displaying a price chart and period data" loading="lazy"><figcaption>Electricity view during a firmware revision</figcaption></figure>
+    </div></div>
+  </section>
+  <section class="story-section reveal">
+    <div><h2>Where AI<br>helped.</h2></div>
+    <div><p>Parts of the firmware, diagnostics, documentation, and build workflow were developed with AI assistance. I made the hardware and interaction choices and did the wiring, hands-on testing, and assembly.</p>
+    <p>AI is becoming a tool I can use deeper in the process. It helped me compare designs, debug the response parser, and check builds sooner. Bench tests still determined what worked on the device.</p></div>
+  </section>
+  <section class="story-section reveal">
+    <div><h2>The next<br>prototype.</h2></div>
+    <div><p>I want to explore vibration feedback, battery power, a smaller enclosure, touch buttons, and larger higher-resolution panels, potentially with a touchscreen. After validating the next revision, I plan to design the first custom PCB for the first stable version.</p>
+    <div class="story-links"><a class="text-link" href="https://github.com/Ace-Alch/tampere-dual-tft-dashboard/blob/main/docs/BUILD.md">Build tutorial ↗</a><a class="text-link" href="https://github.com/Ace-Alch/tampere-dual-tft-dashboard/blob/main/docs/WIRING.md">Wiring table ↗</a></div></div>
+  </section>
+  <div class="story-next"><span class="section-label">KEEP EXPLORING</span><a href="/#projects">Browse more projects ↗</a></div>
+</div>
+</main>
+<footer class="footer"><span>MEHDI MOALLEMKOLAEI<br>TAMPERE, FINLAND · 2026</span><div class="footer-links"><a href="https://github.com/Ace-Alch">GitHub ↗</a><a href="https://www.linkedin.com/in/mehdi-moallemkolaei">LinkedIn ↗</a><a href="/certificates/">Certificates ↗</a></div></footer><a class="back-top" href="#top" aria-label="Back to top">↑</a><button class="motion-button" type="button" data-motion aria-pressed="false" aria-label="Pause or resume decorative motion">Ⅱ Pause motion</button></body></html>
