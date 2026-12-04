@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="610" viewBox="0 0 880 610" role="img" aria-labelledby="title description">
+  <title id="title">ESP32-S3 and two ST7735 displays</title>
+  <desc id="description">Both displays share GPIO12 clock, GPIO11 data, 3.3 volt power for compatible modules and ground. Upper display chip select uses GPIO10, data command GPIO16, and reset GPIO17. Lower display chip select uses GPIO14, data command GPIO13, and reset GPIO21.</desc>
+  <style>
+    text { font-family: system-ui, sans-serif; fill: #edf5ff; }
+    .title { font-size: 30px; font-weight: 700; }
+    .subtitle { font-size: 17px; fill: #b7c8df; }
+    .device { font-size: 20px; font-weight: 700; }
+    .pin { font: 700 16px ui-monospace, Consolas, monospace; }
+    .note { font-size: 16px; fill: #d3dded; }
+    .wire { fill: none; stroke-width: 3; stroke-linecap: round; }
+    .clock { stroke: #63d9fa; }
+    .data { stroke: #6fe3be; }
+    .power { stroke: #ffa474; }
+    .ground { stroke: #c1ccdc; }
+    .select { stroke: #f0bf75; }
+    .command { stroke: #ae9dfd; }
+    .reset { stroke: #ff9ac4; }
+  </style>
+  <rect x="1" y="1" width="878" height="608" rx="18" fill="#0b1423" stroke="#334764" stroke-width="2"/>
+  <text class="title" x="30" y="50">Dual TFT display wiring</text>
+  <text class="subtitle" x="30" y="79">ESP32-S3 · SPI · 160 × 128 landscape</text>
+
+  <g fill="#13243a" stroke="#395573" stroke-width="2">
+    <rect x="30" y="111" width="205" height="351" rx="12"/>
+    <rect x="332" y="111" width="216" height="351" rx="12" fill="#182c46"/>
+    <rect x="645" y="111" width="205" height="351" rx="12"/>
+  </g>
+  <g class="device" text-anchor="middle">
+    <text x="132" y="142">Upper TFT</text>
+    <text x="440" y="142">ESP32-S3</text>
+    <text x="748" y="142">Lower TFT</text>
+  </g>
+  <path d="M47 309H218 M350 309H530 M663 309H833" stroke="#354d69" stroke-dasharray="4 5"/>
+
+  <g class="wire">
+    <path class="clock" d="M235 174H332 M548 174H645"/>
+    <path class="data" d="M235 212H332 M548 212H645"/>
+    <path class="power" d="M235 250H332 M548 250H645"/>
+    <path class="ground" d="M235 288H332 M548 288H645"/>
+    <path class="select" d="M235 342H332 M548 342H645"/>
+    <path class="command" d="M235 382H332 M548 382H645"/>
+    <path class="reset" d="M235 422H332 M548 422H645"/>
+  </g>
+  <g class="pin" dominant-baseline="middle">
+    <g text-anchor="end">
+      <text x="222" y="174">SCK / SCL</text><text x="222" y="212">MOSI / SDA</text>
+      <text x="222" y="250">VCC</text><text x="222" y="288">GND</text>
+      <text x="222" y="342">CS</text><text x="222" y="382">DC / A0</text><text x="222" y="422">RST / RES</text>
+      <text x="533" y="342">GPIO14</text><text x="533" y="382">GPIO13</text><text x="533" y="422">GPIO21</text>
+    </g>
+    <g text-anchor="middle">
+      <text x="440" y="174">GPIO12</text><text x="440" y="212">GPIO11</text>
+      <text x="440" y="250">3V3*</text><text x="440" y="288">GND</text>
+    </g>
+    <g>
+      <text x="347" y="342">GPIO10</text><text x="347" y="382">GPIO16</text><text x="347" y="422">GPIO17</text>
+      <text x="658" y="174">SCK / SCL</text><text x="658" y="212">MOSI / SDA</text>
+      <text x="658" y="250">VCC</text><text x="658" y="288">GND</text>
+      <text x="658" y="342">CS</text><text x="658" y="382">DC / A0</text><text x="658" y="422">RST / RES</text>
+    </g>
+  </g>
+  <g class="note">
+    <text x="30" y="498">The first four rows are shared. Each display has its own CS, DC and reset.</text>
+    <text x="30" y="524">* Use 3V3 for VCC only if the display module is rated for 3.3 V power.</text>
+    <text x="30" y="550">BL / LED → module-rated backlight supply with current limiting as required.</text>
+    <text x="30" y="576">Leave SDO / MISO open. Match the labels on the module, since pin order can vary.</text>
+  </g>
+</svg>
