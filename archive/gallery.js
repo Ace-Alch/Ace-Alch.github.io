@@ -23,18 +23,35 @@
     if (!anchor || anchor === mounted || anchor === pending) return;
     pending = anchor;
     try {
-      const response = await fetch('/archive/projects.json?v=project-covers');
+      const response = await fetch('/archive/projects.json?v=showcase');
       if (!response.ok) throw Error('Project data unavailable');
       const records = await response.json();
       if (!anchor.isConnected || pending !== anchor) return;
       const section = element('section', 'section shell archive-section');
       section.id = 'project-archive';
       section.setAttribute('aria-labelledby', 'portfolio-project-heading');
-      section.innerHTML = '<div class="section-heading"><h2 id="portfolio-project-heading">Engineering projects</h2><span class="archive-count" role="status"></span></div><div class="archive-tools"><label>Search projects<input type="search" placeholder="Project, tool, or topic"></label><label>Discipline<select><option value="">All disciplines</option></select></label><label>Material<select data-material><option value="">All formats</option><option value="demo">Demos and examples</option><option value="case">Case studies</option></select></label></div><div class="archive-grid"></div>';
+      section.innerHTML = `
+        <div class="archive-heading">
+          <h2 id="portfolio-project-heading">Engineering projects</h2>
+          <a class="archive-profile-link" href="https://github.com/Ace-Alch">GitHub profile ↗</a>
+        </div>
+        <div class="archive-tools">
+          <label>Search projects<input type="search" placeholder="Project or tool"></label>
+          <label>Discipline<select><option value="">All disciplines</option></select></label>
+          <label>Format<select data-material>
+            <option value="">All formats</option>
+            <option value="demo">Interactive demos</option>
+            <option value="case">Project pages</option>
+          </select></label>
+          <button type="button" class="archive-reset" hidden>Clear filters</button>
+        </div>
+        <p class="archive-count" role="status"></p>
+        <div class="archive-grid"></div>`;
       const input = section.querySelector('input');
       const category = section.querySelector('select');
       const material = section.querySelector('[data-material]');
       const grid = section.querySelector('.archive-grid');
+      const reset = section.querySelector('.archive-reset');
       for (const name of [...new Set(records.map(project => project.category))].sort()) {
         category.add(new Option(name, name));
       }
@@ -49,28 +66,52 @@
           const card = element('article', 'archive-card');
           const presentation = project.presentation;
           card.dataset.presentation = presentation.style;
+          const details = project.details || '/work/' + encodeURIComponent(project.slug) + '/';
+          const cover = element('div', 'archive-cover');
           const img = element('img');
-          img.src = project.banner || project.image || (project.details ? '/singularity-fallback.webp' : '/atelier/visuals/' + project.slug + '.svg');
+          img.src = project.banner || '/atelier/visuals/' + encodeURIComponent(project.slug) + '.svg';
           img.alt = '';
           img.loading = 'lazy';
           img.decoding = 'async';
-          card.append(img, element('span', 'archive-meta', project.status + ' / ' + presentation.name),
-            element('h3', '', project.title), element('p', '', presentation.headline),
-            element('span', 'archive-stack', project.stack.slice(0, 3).join(' / ')));
+          cover.append(img);
+
+          const body = element('div', 'archive-body');
+          body.append(element('p', 'archive-meta', project.category + ' · ' + project.status),
+            element('h3', '', project.title),
+            element('p', 'archive-description', project.purpose));
+
+          const stack = element('ul', 'archive-stack');
+          for (const tool of project.stack.slice(0, 3)) {
+            stack.append(element('li', '', tool));
+          }
+          body.append(stack);
+
           const actions = element('div', 'archive-actions');
-          const details = project.details || '/work/' + encodeURIComponent(project.slug) + '/';
-          actions.append(link('button primary', presentation.label, project.demo || details));
-          if (project.demo) actions.append(link('button', 'Project details', details));
-          for (const action of actions.children) action.setAttribute('aria-label', action.textContent + ' for ' + project.title);
-          card.append(actions);
+          actions.append(link('archive-action archive-action-primary', 'Project details', details));
+          if (project.demo) actions.append(link('archive-action', 'Open demo', project.demo));
+          if (project.assembly) actions.append(link('archive-action', 'View assembly', project.assembly));
+          actions.append(link('archive-action', 'Repository ↗', project.repo));
+          for (const action of actions.children) {
+            action.setAttribute('aria-label', action.textContent + ' for ' + project.title);
+          }
+          body.append(actions);
+          card.append(cover, body);
           grid.append(card);
         }
-        if (!matches.length) grid.append(element('p', '', 'No matching projects.'));
+        if (!matches.length) grid.append(element('p', 'archive-empty', 'No projects match these filters.'));
+        reset.hidden = !input.value && !category.value && !material.value;
         section.querySelector('.archive-count').textContent = matches.length + (matches.length === 1 ? ' project' : ' projects');
       };
       input.addEventListener('input', render);
       category.addEventListener('change', render);
       material.addEventListener('change', render);
+      reset.addEventListener('click', () => {
+        input.value = '';
+        category.value = '';
+        material.value = '';
+        render();
+        input.focus();
+      });
       render();
       anchor.after(section);
       mounted = anchor;
@@ -95,5 +136,3 @@
   window.addEventListener('hashchange', scrollToProjects);
   mount();
 })();
-
-

@@ -1,8 +1,43 @@
 [
   {
+    "slug": "Inertia-Control-Studio",
+    "title": "Inertia Control Studio / Pendulum Lab",
+    "category": "Control and simulation",
+    "status": "Interactive simulator",
+    "purpose": "Explore one-, two- and three-link cart-pendulum dynamics, swing-up, balancing and tuning.",
+    "stack": [
+      "JavaScript",
+      "Browser",
+      "Control",
+      "Numerical simulation"
+    ],
+    "components": [
+      "Plant dynamics",
+      "Sensor model",
+      "Controller",
+      "Actuator constraints",
+      "Visualization"
+    ],
+    "gaps": [
+      "Independent hardware validation",
+      "Browser and GPU coverage",
+      "Measured plant calibration"
+    ],
+    "banner": "/banners/Inertia-Control-Studio.webp",
+    "demo": "/apps/inertia-lab/",
+    "presentation": {
+      "style": "instrument",
+      "headline": "Change the plant and watch the controller respond.",
+      "focus": "Choose up to three pendulum links, apply a disturbance, and compare the response. The browser solves the model while you interact.",
+      "name": "Lab bench",
+      "label": "Launch the laboratory"
+    },
+    "repo": "https://github.com/Ace-Alch/Inertia-Control-Studio"
+  },
+  {
     "slug": "tampere-dual-tft-dashboard",
     "title": "Tampere Dual-TFT Dashboard",
-    "category": "Embedded",
+    "category": "Embedded systems",
     "status": "Prototype",
     "purpose": "A wall-mounted ESP32-S3 prototype for bus departures, weather, and electricity prices.",
     "stack": [
@@ -26,52 +61,19 @@
     ],
     "banner": "/banners/tampere-dual-tft-dashboard.webp",
     "repo": "https://github.com/Ace-Alch/tampere-dual-tft-dashboard",
-    "demo": "/work/tampere-dual-tft-dashboard/#assembly",
     "presentation": {
       "style": "instrument",
       "name": "Embedded dashboard",
       "headline": "Bus, weather, and electricity on two wall-mounted displays.",
       "focus": "Explore the first prototype and see how it was wired and programmed.",
       "label": "Rotate the assembly"
-    }
-  },
-  {
-    "slug": "nasir-driving-simulator",
-    "title": "Nasir Driving Simulator",
-    "category": "Mechanical design and research",
-    "status": "Research",
-    "purpose": "Compare real and simulated driving behavior to assess simulator validity.",
-    "stack": [
-      "K-nearest neighbors",
-      "Driver data",
-      "Python",
-      "MATLAB"
-    ],
-    "components": [
-      "Real driving records",
-      "Simulator records",
-      "Feature analysis",
-      "KNN comparison"
-    ],
-    "gaps": [
-      "Dataset fields and sampling rates",
-      "Train and test split",
-      "K and distance metric",
-      "Confusion matrix and participant counts"
-    ],
-    "banner": "/banners/nasir-driving-simulator.webp",
-    "presentation": {
-      "style": "research",
-      "headline": "Can the simulator reproduce real driving behavior?",
-      "focus": "Compare recorded driving and simulator sessions using the same feature definitions before interpreting the classifier results.",
-      "name": "Research notebook",
-      "label": "Read the case study"
-    }
+    },
+    "assembly": "/work/tampere-dual-tft-dashboard/#assembly"
   },
   {
     "slug": "automated-sorting-conveyor",
     "title": "Automated Sorting Conveyor",
-    "category": "Mechanical design and research",
+    "category": "Mechanical design and automation",
     "status": "Prototype",
     "purpose": "Sort objects by size with a physical conveyor and embedded control.",
     "stack": [
@@ -105,9 +107,79 @@
     "repo": "https://github.com/Ace-Alch/automated-sorting-conveyor"
   },
   {
+    "slug": "GPU-Accelerated-Satellite-Sim",
+    "title": "GPU-Accelerated Satellite Simulation",
+    "category": "Control and simulation",
+    "status": "Team course project",
+    "purpose": "Compare serial, OpenMP and OpenMP plus OpenCL implementations of a gravitational simulation.",
+    "stack": [
+      "C",
+      "OpenMP",
+      "OpenCL",
+      "SDL2",
+      "CMake"
+    ],
+    "components": [
+      "Satellite state",
+      "Physics update",
+      "Pixel computation",
+      "SDL2 display"
+    ],
+    "gaps": [
+      "Raw benchmark timings",
+      "Exact build and hardware settings",
+      "Per-author contribution",
+      "Repeatable speedup calculation"
+    ],
+    "banner": "/banners/GPU-Accelerated-Satellite-Sim.webp",
+    "demo": "/apps/exhibits/satellite/",
+    "presentation": {
+      "style": "field",
+      "headline": "One orbital workload across three compute paths.",
+      "focus": "Scrub the native C reference trace or read the reports for the separate OpenMP and OpenCL experiments.",
+      "name": "Field view",
+      "label": "Replay the orbital trace"
+    },
+    "repo": "https://github.com/Ace-Alch/GPU-Accelerated-Satellite-Sim"
+  },
+  {
+    "slug": "nasir-driving-simulator",
+    "title": "Nasir Driving Simulator",
+    "category": "Control and simulation",
+    "status": "Research",
+    "purpose": "Compare real and simulated driving behavior to assess simulator validity.",
+    "stack": [
+      "K-nearest neighbors",
+      "Driver data",
+      "Python",
+      "MATLAB"
+    ],
+    "components": [
+      "Real driving records",
+      "Simulator records",
+      "Feature analysis",
+      "KNN comparison"
+    ],
+    "gaps": [
+      "Dataset fields and sampling rates",
+      "Train and test split",
+      "K and distance metric",
+      "Confusion matrix and participant counts"
+    ],
+    "banner": "/banners/nasir-driving-simulator.webp",
+    "presentation": {
+      "style": "research",
+      "headline": "Can the simulator reproduce real driving behavior?",
+      "focus": "Compare recorded driving and simulator sessions using the same feature definitions before interpreting the classifier results.",
+      "name": "Research notebook",
+      "label": "Read the case study"
+    },
+    "repo": "https://github.com/Ace-Alch/nasir-driving-simulator"
+  },
+  {
     "slug": "mems-force-sensor",
     "title": "MEMS Force Sensor",
-    "category": "Engineering",
+    "category": "Mechanical design and automation",
     "status": "Simulation",
     "purpose": "Design and simulate a microscale force sensor.",
     "stack": [
@@ -134,7 +206,8 @@
       "headline": "Design and simulate a microscale force sensor.",
       "name": "Case study",
       "label": "View project"
-    }
+    },
+    "repo": "https://github.com/Ace-Alch/mems-force-sensor"
   },
   {
     "slug": "smart-hospital-bed",
@@ -170,12 +243,13 @@
       "focus": "The prototype links bedside sensing, mechanical positioning, and a Node-RED view. The demo shows how these functions fit together.",
       "name": "Lab bench",
       "label": "Explore the bed controls"
-    }
+    },
+    "repo": "https://github.com/Ace-Alch/smart-hospital-bed"
   },
   {
     "slug": "CAD_FPV_Drone",
     "title": "FPV Quadcopter CAD Design",
-    "category": "Mechanical design and research",
+    "category": "Mechanical design and automation",
     "status": "CAD design",
     "purpose": "Document a quadcopter assembly with parts, drawings and exploded views.",
     "stack": [
@@ -203,12 +277,13 @@
       "focus": "The original SolidWorks drawings show how the frame and propulsion parts fit. The exploded video follows the assembly in motion.",
       "name": "Design folio",
       "label": "Open drawings and video"
-    }
+    },
+    "repo": "https://github.com/Ace-Alch/CAD_FPV_Drone"
   },
   {
     "slug": "dji-mavic-sim",
     "title": "DJI Mavic Pro Simulation",
-    "category": "Engineering",
+    "category": "Control and simulation",
     "status": "Simulation",
     "purpose": "Model quadcopter dynamics, power components and PID flight control.",
     "stack": [
@@ -235,7 +310,8 @@
       "headline": "Model quadcopter dynamics, power components and PID flight control.",
       "name": "Case study",
       "label": "View project"
-    }
+    },
+    "repo": "https://github.com/Ace-Alch/dji-mavic-sim"
   },
   {
     "slug": "Sounder",
@@ -270,7 +346,8 @@
       "focus": "Adjust the frequency and compare the request with the timer result. The signal bench uses data from a host test of the original register calculation.",
       "name": "Lab bench",
       "label": "Open signal bench"
-    }
+    },
+    "repo": "https://github.com/Ace-Alch/Sounder"
   },
   {
     "slug": "LED-Matrix-Game",
@@ -306,12 +383,13 @@
       "name": "Showcase",
       "label": "Watch hardware gameplay"
     },
-    "demo": "/apps/exhibits/led-arcade/"
+    "demo": "/apps/exhibits/led-arcade/",
+    "repo": "https://github.com/Ace-Alch/LED-Matrix-Game"
   },
   {
     "slug": "water-purification-automation",
     "title": "Water Purification Automation Internship",
-    "category": "Engineering",
+    "category": "Mechanical design and automation",
     "status": "Internship record",
     "purpose": "Document work with pumps and sensor-actuator networks in water treatment.",
     "stack": [
@@ -337,76 +415,8 @@
       "headline": "Document work with pumps and sensor-actuator networks in water treatment.",
       "name": "Case study",
       "label": "View project"
-    }
-  },
-  {
-    "slug": "GPU-Accelerated-Satellite-Sim",
-    "title": "GPU-Accelerated Satellite Simulation",
-    "category": "Software and computing",
-    "status": "Team course project",
-    "purpose": "Compare serial, OpenMP and OpenMP plus OpenCL implementations of a gravitational simulation.",
-    "stack": [
-      "C",
-      "OpenMP",
-      "OpenCL",
-      "SDL2",
-      "CMake"
-    ],
-    "components": [
-      "Satellite state",
-      "Physics update",
-      "Pixel computation",
-      "SDL2 display"
-    ],
-    "gaps": [
-      "Raw benchmark timings",
-      "Exact build and hardware settings",
-      "Per-author contribution",
-      "Repeatable speedup calculation"
-    ],
-    "banner": "/banners/GPU-Accelerated-Satellite-Sim.webp",
-    "demo": "/apps/exhibits/satellite/",
-    "presentation": {
-      "style": "field",
-      "headline": "One orbital workload across three compute paths.",
-      "focus": "Scrub the native C reference trace or read the reports for the separate OpenMP and OpenCL experiments.",
-      "name": "Field view",
-      "label": "Replay the orbital trace"
-    }
-  },
-  {
-    "slug": "Inertia-Control-Studio",
-    "title": "Inertia Control Studio / Pendulum Lab",
-    "category": "Energy and control",
-    "status": "Interactive simulator",
-    "purpose": "Explore one-, two- and three-link cart-pendulum dynamics, swing-up, balancing and tuning.",
-    "stack": [
-      "JavaScript",
-      "Browser",
-      "Control",
-      "Numerical simulation"
-    ],
-    "components": [
-      "Plant dynamics",
-      "Sensor model",
-      "Controller",
-      "Actuator constraints",
-      "Visualization"
-    ],
-    "gaps": [
-      "Independent hardware validation",
-      "Browser and GPU coverage",
-      "Measured plant calibration"
-    ],
-    "banner": "/banners/Inertia-Control-Studio.webp",
-    "demo": "/apps/inertia-lab/",
-    "presentation": {
-      "style": "instrument",
-      "headline": "Change the plant and watch the controller respond.",
-      "focus": "Choose up to three pendulum links, apply a disturbance, and compare the response. The browser solves the model while you interact.",
-      "name": "Lab bench",
-      "label": "Launch the laboratory"
-    }
+    },
+    "repo": "https://github.com/Ace-Alch/water-purification-automation"
   },
   {
     "slug": "roadcast",
@@ -437,12 +447,13 @@
       "headline": "Provide a map-based weather forecast interface with charts, comparisons and forecast views.",
       "name": "Case study",
       "label": "View project"
-    }
+    },
+    "repo": "https://github.com/Ace-Alch/roadcast"
   },
   {
     "slug": "shiftfolio",
     "title": "Shiftfolio / Shiftnama",
-    "category": "Software and computing",
+    "category": "Software",
     "status": "Web app in development",
     "purpose": "Convert roster images to an editable schedule and calendar export in Persian and English.",
     "stack": [
@@ -473,7 +484,8 @@
       "label": "Try a sample"
     },
     "demo": "/apps/project-demo/index.html?project=shiftfolio&v=2",
-    "banner": "/banners/shiftfolio.webp"
+    "banner": "/banners/shiftfolio.webp",
+    "repo": "https://github.com/Ace-Alch/shiftfolio"
   },
   {
     "slug": "remote14",
@@ -505,7 +517,8 @@
       "headline": "Control a personal iPhone through Shortcuts commands, an email receiver and a web controller.",
       "name": "Case study",
       "label": "View project"
-    }
+    },
+    "repo": "https://github.com/Ace-Alch/remote14"
   },
   {
     "slug": "clouddrop",
@@ -537,6 +550,7 @@
       "headline": "Share and manage files through a Telegram bot with links, QR codes and expiry controls.",
       "name": "Case study",
       "label": "View project"
-    }
+    },
+    "repo": "https://github.com/Ace-Alch/clouddrop"
   }
 ]
