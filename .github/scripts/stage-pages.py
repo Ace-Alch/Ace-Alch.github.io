@@ -4,6 +4,8 @@ import hashlib
 import json
 import shutil
 
+from public_pages import prepare_public_pages
+
 root = Path(__file__).resolve().parents[2]
 output = root / '_site'
 manifest = json.loads((root / '.github/pages-files.json').read_text())
@@ -22,4 +24,5 @@ for name in manifest:
     destination = output / name
     destination.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(root / name, destination)
+prepare_public_pages(output, manifest)
 print(f'Verified and staged {len(manifest)} website files. No source build required.')
