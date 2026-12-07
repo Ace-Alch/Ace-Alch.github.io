@@ -1,0 +1,229 @@
+/* Rim pull adapted from Glass-HQ's glass.frag.glsl (MIT). See glass-hq.LICENSE.txt. */
+const root = document.documentElement;
+const chromium = navigator.userAgentData?.brands?.some(entry => entry.brand === 'Chromium') ??
+  (/Chrom(?:e|ium)\//.test(navigator.userAgent) && !/CriOS\//.test(navigator.userAgent));
+const supportsLens = chromium && CSS.supports('backdrop-filter', 'url("#portfolio-rim")');
+const quiet = matchMedia('(prefers-reduced-motion: reduce)');
+const markup = [
+  ['rail', '.portfolio-bar,.header-wrap .site-nav,.project-chapters,.os-topbar,.os-dock,.mode-strip,.view-bar'],
+  ['floating', '.appearance,.mobile-navigation,.portfolio-preferences,.portfolio-menu nav,.project-summary,.repository-tooltip,.certificate-dialog,.certificate-caption,[role="dialog"]:not(.certificate-display-frame,.education-dialog),[data-slot="popover-content"]'],
+  ['reading', '.resume-document,.profile-intro,.career-entry,.skill-detail,.skill-group,.story-section,.component-list > li,.archive-body,.certificate-heading'],
+  ['panel', '.glass,.archive-card,.certificate-exhibit,.skill-observatory,.project-live iframe,.sheet,.console,.readout,.counts,.events,.utility-console,.scenario-panel,.inspector,.transport,.monitor-host,.evidence,.view-tools,.camera-controls,.service-controls,.os-window,.story-next,.archive-tools,.portfolio-error,.footer'],
+  ['control', 'button,a.button,a.pill,.project-repo,.archive-action,.archive-icon,.text-link,.back-link,.portfolio-tools summary,.project-chapters a,[role="tab"],[role="button"],input:not([type]),input[type="search"],input[type="text"],input[type="number"],select,textarea'],
+];
+const selector = markup.map(([, query]) => query).join(',');
+const ranges = 'input[type="range"]';
+const nodes = new Map();
+const inView = new Set();
+const lenses = new Set();
+const cache = new Map();
+let work = 0;
+let idle = 0;
+
+function profile() {
+  const size = parseFloat(getComputedStyle(root).getPropertyValue('--glass-blur'));
+  return Number.isFinite(size) ? Math.max(0, Math.min(1, (size - 8) / 35)) : .8;
+}
+
+function lensFor(width, height, radius, depth, power, dispersion) {
+  // A bounded texture is enough because only the smooth bevel carries displacement.
+  const scale = Math.min(1, 460 / width, 280 / height);
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.max(2, Math.ceil(width * scale));
+  canvas.height = Math.max(2, Math.ceil(height * scale));
+  const context = canvas.getContext('2d');
+  if (!context) return '';
+  const texture = context.createImageData(canvas.width, canvas.height);
+  const w = width / 2;
+  const h = height / 2;
+  const xStart = w - radius;
+  const yStart = h - radius;
+  for (let y = 0; y < canvas.height; y++) {
+    const dy = (y + .5) * height / canvas.height - h;
+    const edgeY = Math.abs(dy) - yStart;
+    for (let x = 0; x < canvas.width; x++) {
+      const dx = (x + .5) * width / canvas.width - w;
+      const edgeX = Math.abs(dx) - xStart;
+      const roundX = Math.max(0, edgeX);
+      const roundY = Math.max(0, edgeY);
+      const length = Math.hypot(roundX, roundY);
+      const inset = radius - length - Math.min(0, Math.max(edgeX, edgeY));
+      // Glass-HQ's body shader pulls inward along the surface normal with a power ramp.
+      // A centered, weak magnification keeps the face continuous where the two curves meet.
+      const band = Math.max(1, Math.min(depth, radius || depth));
+      const curved = inset >= 0 ? Math.pow(1 - Math.min(1, inset / band), 2.5) : 0;
+      const nx = length ? roundX / length : Number(edgeX >= edgeY);
+      const ny = length ? roundY / length : Number(edgeY > edgeX);
+      const magnify = inset >= 0 ? .12 * (1 - curved) : 0;
+      const horizontal = -Math.sign(dx) * nx * curved - dx / w * magnify;
+      const vertical = -Math.sign(dy) * ny * curved - dy / h * magnify;
+      const at = (y * canvas.width + x) * 4;
+      texture.data[at] = 128 + 126 * horizontal;
+      texture.data[at + 1] = 128 + 126 * vertical;
+      texture.data[at + 2] = 128;
+      texture.data[at + 3] = 255;
+    }
+  }
+  context.putImageData(texture, 0, 0);
+  const channel = (scale, id) => '<feDisplacementMap in="SourceGraphic" in2="bevel" xChannelSelector="R" yChannelSelector="G" scale="' + scale + '" result="' + id + '"/>';
+  const mask = (id, index) => {
+    const matrix = Array.from({length: 20}, (_, column) => Number(column === index * 6 || column === 18));
+    return '<feColorMatrix in="' + id + '" type="matrix" values="' + matrix.join(' ') + '" result="' + id + '-color"/>';
+  };
+  const optics = dispersion ?
+    channel(power + dispersion, 'r') + mask('r', 0) +
+    channel(power, 'g') + mask('g', 1) +
+    channel(power - dispersion, 'b') + mask('b', 2) +
+    '<feBlend in="r-color" in2="g-color" mode="screen" result="rg"/><feBlend in="rg" in2="b-color" mode="screen"/>' :
+    channel(power, 'rim');
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + width + '" height="' + height + '">' +
+    '<filter id="rim" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">' +
+    '<feImage x="0" y="0" width="' + width + '" height="' + height + '" preserveAspectRatio="none" href="' +
+    canvas.toDataURL() + '" result="bevel"/>' + optics + '</filter></svg>';
+  return 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '#rim")';
+}
+
+function draw(node, box, material, depthSetting) {
+  const width = Math.round(box.width);
+  const height = Math.round(box.height);
+  const shortest = Math.min(width, height);
+  const corner = getComputedStyle(node).borderTopLeftRadius;
+  const radius = Math.max(0, Math.min(shortest / 2,
+    (parseFloat(corner) || 0) * (corner.endsWith('%') ? shortest / 100 : 1)));
+  const depth = Math.round(Math.min(32, shortest * .47));
+  const power = Math.round(Math.max(depth, radius) * (1.1 + depthSetting * .86));
+  const dispersion = material === 'rail' || material === 'control' ? Math.min(5, power * .1) : 0;
+  const key = [width, height, radius, depth, power, dispersion].join('/');
+  if (nodes.get(node).key === key && lenses.has(node)) return;
+  if (!cache.has(key)) {
+    if (cache.size >= 32) cache.delete(cache.keys().next().value);
+    cache.set(key, lensFor(width, height, radius, depth, power, dispersion));
+  }
+  const lens = cache.get(key);
+  if (!lens) return;
+  node.style.setProperty('--portfolio-lens', lens);
+  node.dataset.liquidReady = '';
+  nodes.get(node).key = key;
+  lenses.add(node);
+}
+
+function release(node) {
+  delete node.dataset.liquidReady;
+  node.style.removeProperty('--portfolio-lens');
+  lenses.delete(node);
+}
+
+function reconcile() {
+  work = 0;
+  if (root.hasAttribute('data-glass-moving')) return;
+  const depth = profile();
+  const candidates = [...inView].map(node => {
+    const {material} = nodes.get(node);
+    const box = node.getBoundingClientRect();
+    const priority = {rail: 4, floating: 5, panel: 3, reading: 2, control: 1}[material];
+    return {node, box, material, priority};
+  }).filter(({box}) => box.width >= 24 && box.height >= 23 &&
+    box.width * box.height <= 350000 && box.bottom > 0 && box.top < innerHeight)
+    .sort((a, b) => b.priority - a.priority || a.box.top - b.box.top);
+  const selected = new Set();
+  for (const {node, box, material} of candidates) {
+    if (selected.size === (innerWidth < 760 ? 3 : 5)) break;
+    if ([...selected].some(parent => parent.contains(node) || node.contains(parent))) continue;
+    selected.add(node);
+    draw(node, box, material, depth);
+  }
+  for (const node of lenses) {
+    if (!selected.has(node)) release(node);
+  }
+}
+
+function queue() {
+  if (supportsLens && !work) work = requestAnimationFrame(reconcile);
+}
+
+const observer = supportsLens ? new IntersectionObserver(entries => {
+  for (const {target, isIntersecting} of entries) {
+    if (isIntersecting) inView.add(target);
+    else inView.delete(target);
+  }
+  queue();
+}) : null;
+const sizes = supportsLens ? new ResizeObserver(queue) : null;
+
+function register() {
+  for (const node of nodes.keys()) {
+    if (node.isConnected) continue;
+    observer?.unobserve(node);
+    sizes?.unobserve(node);
+    inView.delete(node);
+    if (lenses.has(node)) release(node);
+    nodes.delete(node);
+  }
+  document.querySelectorAll(ranges).forEach(updateRange);
+  for (const node of document.querySelectorAll(selector)) {
+    if (nodes.has(node) ||
+      node.matches('[role="switch"],.education-tree,.education-dialog button,.skip-link,.certificate-card,.certificate-enlarge,.certificate-display-frame') ||
+      node.closest('.certificate-display-frame,.certificate-enlarge,.canvas-container,.skill-stage,.view-frame')) continue;
+    const [material] = markup.find(([, match]) => node.matches(match));
+    node.dataset.liquidSurface = material;
+    nodes.set(node, {material});
+    observer?.observe(node);
+    sizes?.observe(node);
+  }
+  queue();
+}
+
+function updateRange(input) {
+  const lower = Number(input.min || 0);
+  const upper = Number(input.max || 100);
+  if (upper <= lower) return;
+  const percent = Math.max(0, Math.min(100, 100 * (input.valueAsNumber - lower) / (upper - lower)));
+  if (Number.isFinite(percent)) input.style.setProperty('--control-value', percent + '%');
+}
+
+document.addEventListener('input', ({target}) => {
+  if (target instanceof HTMLInputElement && target.matches(ranges)) updateRange(target);
+}, {passive: true});
+
+let refresh = 0;
+new MutationObserver(() => {
+  if (refresh) return;
+  refresh = requestAnimationFrame(() => { refresh = 0; register(); });
+}).observe(document.body, {childList: true, subtree: true});
+
+function moving() {
+  if (!root.hasAttribute('data-glass-moving')) root.setAttribute('data-glass-moving', '');
+  clearTimeout(idle);
+  idle = setTimeout(() => {
+    root.removeAttribute('data-glass-moving');
+    queue();
+  }, 145);
+}
+window.addEventListener('scroll', moving, {passive: true});
+window.addEventListener('portfolio:anchor-jump', moving);
+new MutationObserver(queue).observe(root, {attributes: true, attributeFilter: ['style']});
+
+let reflected;
+let pointer = 0;
+document.addEventListener('pointermove', event => {
+  if (event.pointerType === 'touch' || quiet.matches ||
+    root.dataset.motion === 'reduced' || root.hasAttribute('data-glass-moving')) return;
+  const node = event.target.closest?.('[data-liquid-surface]');
+  if (!node) return;
+  cancelAnimationFrame(pointer);
+  pointer = requestAnimationFrame(() => {
+    const box = node.getBoundingClientRect();
+    if (!box.width || !box.height) return;
+    if (reflected && reflected !== node) reflected.removeAttribute('data-glass-lit');
+    reflected = node;
+    node.dataset.glassLit = '';
+    node.style.setProperty('--glass-x', Math.round((event.clientX - box.left) / box.width * 100) + '%');
+    node.style.setProperty('--glass-y', Math.round((event.clientY - box.top) / box.height * 100) + '%');
+  });
+}, {passive: true});
+document.addEventListener('pointerout', event => {
+  if (!reflected || (event.relatedTarget instanceof Node && reflected.contains(event.relatedTarget))) return;
+  reflected.removeAttribute('data-glass-lit');
+  reflected = null;
+});
+register();

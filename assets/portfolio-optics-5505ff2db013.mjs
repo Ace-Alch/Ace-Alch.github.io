@@ -1,5 +1,4 @@
-/* Rim profile: Liquid Glass Design. Channel separation: FreeFrontend.
-   Clear/regular material split and live DOM: Glass-HQ. */
+/* Rim pull adapted from Glass-HQ's glass.frag.glsl (MIT). See glass-hq.LICENSE.txt. */
 const root = document.documentElement;
 const chromium = navigator.userAgentData?.brands?.some(entry => entry.brand === 'Chromium') ??
   (/Chrom(?:e|ium)\//.test(navigator.userAgent) && !/CriOS\//.test(navigator.userAgent));
@@ -7,12 +6,13 @@ const supportsLens = chromium && CSS.supports('backdrop-filter', 'url("#portfoli
 const quiet = matchMedia('(prefers-reduced-motion: reduce)');
 const markup = [
   ['rail', '.portfolio-bar,.header-wrap .site-nav,.project-chapters,.os-topbar,.os-dock,.mode-strip,.view-bar'],
-  ['floating', '.appearance,.mobile-navigation,.portfolio-preferences,.portfolio-menu nav,.project-summary,.repository-tooltip,.certificate-dialog,.certificate-caption,[role="dialog"]:not(.certificate-display-frame),[data-slot="popover-content"]'],
+  ['floating', '.appearance,.mobile-navigation,.portfolio-preferences,.portfolio-menu nav,.project-summary,.repository-tooltip,.certificate-dialog,.certificate-caption,[role="dialog"]:not(.certificate-display-frame,.education-dialog),[data-slot="popover-content"]'],
   ['reading', '.resume-document,.profile-intro,.career-entry,.skill-detail,.skill-group,.story-section,.component-list > li,.archive-body,.certificate-heading'],
   ['panel', '.glass,.archive-card,.certificate-exhibit,.skill-observatory,.project-live iframe,.sheet,.console,.readout,.counts,.events,.utility-console,.scenario-panel,.inspector,.transport,.monitor-host,.evidence,.view-tools,.camera-controls,.service-controls,.os-window,.story-next,.archive-tools,.portfolio-error,.footer'],
   ['control', 'button,a.button,a.pill,.project-repo,.archive-action,.archive-icon,.text-link,.back-link,.portfolio-tools summary,.project-chapters a,[role="tab"],[role="button"],input:not([type]),input[type="search"],input[type="text"],input[type="number"],select,textarea'],
 ];
 const selector = markup.map(([, query]) => query).join(',');
+const ranges = 'input[type="range"]';
 const nodes = new Map();
 const inView = new Set();
 const lenses = new Set();
@@ -27,7 +27,7 @@ function profile() {
 
 function lensFor(width, height, radius, depth, power, dispersion) {
   // A bounded texture is enough because only the smooth bevel carries displacement.
-  const scale = Math.min(1, 520 / width, 320 / height);
+  const scale = Math.min(1, 460 / width, 280 / height);
   const canvas = document.createElement('canvas');
   canvas.width = Math.max(2, Math.ceil(width * scale));
   canvas.height = Math.max(2, Math.ceil(height * scale));
@@ -48,16 +48,15 @@ function lensFor(width, height, radius, depth, power, dispersion) {
       const roundY = Math.max(0, edgeY);
       const length = Math.hypot(roundX, roundY);
       const inset = radius - length - Math.min(0, Math.max(edgeX, edgeY));
-      let horizontal = 0;
-      let vertical = 0;
-      if (inset >= 0 && inset < depth) {
-        const bevel = 1 - inset / depth;
-        const bend = bevel * bevel * (2 - bevel);
-        const nx = length ? roundX / length : Number(edgeX >= edgeY);
-        const ny = length ? roundY / length : Number(edgeY > edgeX);
-        horizontal = -Math.sign(dx) * nx * bend;
-        vertical = -Math.sign(dy) * ny * bend;
-      }
+      // Glass-HQ's body shader pulls inward along the surface normal with a power ramp.
+      // A centered, weak magnification keeps the face continuous where the two curves meet.
+      const band = Math.max(1, Math.min(depth, radius || depth));
+      const curved = inset >= 0 ? Math.pow(1 - Math.min(1, inset / band), 2.5) : 0;
+      const nx = length ? roundX / length : Number(edgeX >= edgeY);
+      const ny = length ? roundY / length : Number(edgeY > edgeX);
+      const magnify = inset >= 0 ? .12 * (1 - curved) : 0;
+      const horizontal = -Math.sign(dx) * nx * curved - dx / w * magnify;
+      const vertical = -Math.sign(dy) * ny * curved - dy / h * magnify;
       const at = (y * canvas.width + x) * 4;
       texture.data[at] = 128 + 126 * horizontal;
       texture.data[at + 1] = 128 + 126 * vertical;
@@ -91,9 +90,9 @@ function draw(node, box, material, depthSetting) {
   const corner = getComputedStyle(node).borderTopLeftRadius;
   const radius = Math.max(0, Math.min(shortest / 2,
     (parseFloat(corner) || 0) * (corner.endsWith('%') ? shortest / 100 : 1)));
-  const depth = Math.round(Math.min(25, shortest * .23));
-  const power = Math.round(depth * (.85 + depthSetting * .85));
-  const dispersion = material === 'rail' || material === 'floating' ? 2 : 0;
+  const depth = Math.round(Math.min(32, shortest * .47));
+  const power = Math.round(Math.max(depth, radius) * (1.1 + depthSetting * .86));
+  const dispersion = material === 'rail' || material === 'control' ? Math.min(5, power * .1) : 0;
   const key = [width, height, radius, depth, power, dispersion].join('/');
   if (nodes.get(node).key === key && lenses.has(node)) return;
   if (!cache.has(key)) {
@@ -124,11 +123,11 @@ function reconcile() {
     const priority = {rail: 4, floating: 5, panel: 3, reading: 2, control: 1}[material];
     return {node, box, material, priority};
   }).filter(({box}) => box.width >= 24 && box.height >= 23 &&
-    box.width * box.height <= 440000 && box.bottom > 0 && box.top < innerHeight)
+    box.width * box.height <= 350000 && box.bottom > 0 && box.top < innerHeight)
     .sort((a, b) => b.priority - a.priority || a.box.top - b.box.top);
   const selected = new Set();
   for (const {node, box, material} of candidates) {
-    if (selected.size === (innerWidth < 760 ? 4 : 7)) break;
+    if (selected.size === (innerWidth < 760 ? 3 : 5)) break;
     if ([...selected].some(parent => parent.contains(node) || node.contains(parent))) continue;
     selected.add(node);
     draw(node, box, material, depth);
@@ -160,9 +159,10 @@ function register() {
     if (lenses.has(node)) release(node);
     nodes.delete(node);
   }
+  document.querySelectorAll(ranges).forEach(updateRange);
   for (const node of document.querySelectorAll(selector)) {
     if (nodes.has(node) ||
-      node.matches('[role="switch"],.skip-link,.certificate-card,.certificate-enlarge,.certificate-display-frame') ||
+      node.matches('[role="switch"],.education-tree,.education-dialog button,.skip-link,.certificate-card,.certificate-enlarge,.certificate-display-frame') ||
       node.closest('.certificate-display-frame,.certificate-enlarge,.canvas-container,.skill-stage,.view-frame')) continue;
     const [material] = markup.find(([, match]) => node.matches(match));
     node.dataset.liquidSurface = material;
@@ -172,6 +172,18 @@ function register() {
   }
   queue();
 }
+
+function updateRange(input) {
+  const lower = Number(input.min || 0);
+  const upper = Number(input.max || 100);
+  if (upper <= lower) return;
+  const percent = Math.max(0, Math.min(100, 100 * (input.valueAsNumber - lower) / (upper - lower)));
+  if (Number.isFinite(percent)) input.style.setProperty('--control-value', percent + '%');
+}
+
+document.addEventListener('input', ({target}) => {
+  if (target instanceof HTMLInputElement && target.matches(ranges)) updateRange(target);
+}, {passive: true});
 
 let refresh = 0;
 new MutationObserver(() => {

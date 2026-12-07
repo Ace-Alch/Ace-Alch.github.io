@@ -60,7 +60,9 @@ def update_imports(html):
 def add_shell(html, path):
     if "__VINEXT_RSC_" in html:
         html = update_imports(html)
-    shared = '<!-- portfolio-shared:start --><link rel="icon" href="/derafsh-favicon.svg"><link rel="stylesheet" href="/assets/portfolio-glass-a642087be738.css"><script defer src="/assets/portfolio-ui-381a9b5d361b.js"></script><script type="module" src="/assets/portfolio-optics-5505ff2db013.mjs"></script><!-- portfolio-shared:end -->'
+    shared = '<!-- portfolio-shared:start --><link rel="icon" href="/derafsh-favicon.svg"><link rel="stylesheet" href="/assets/portfolio-materials-d2c86ea74887.css"><script defer src="/assets/portfolio-ui-381a9b5d361b.js"></script><script type="module" src="/assets/portfolio-lens-f3dec17904a1.mjs"></script><!-- portfolio-shared:end -->'
+    if path == "profile/index.html":
+        shared = shared.replace("<!-- portfolio-shared:end -->", '<script type="module" src="/assets/education-drive-9ffc3d21f5ec.mjs"></script><!-- portfolio-shared:end -->')
     if "<!-- portfolio-shared:start -->" in html:
         return re.sub(r'<!-- portfolio-shared:start -->[\s\S]*?<!-- portfolio-shared:end -->', lambda _: shared, html, count=1)
     html = re.sub(r'</head\s*>', lambda tag: shared + tag.group(0), html, count=1, flags=re.I)
@@ -156,6 +158,8 @@ def prepare_public_pages(output, deployed_paths):
             continue
         if name == "404.html" and "<head" not in html:
             html = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page not found</title></head><body><main class="portfolio-error"><h1>Page not found</h1><a href="/#projects">Browse projects</a></main></body></html>'
+        if name.startswith("work/"):
+            html = re.sub(r'<div class="story-next"[^>]*>[\s\S]*?</div>', "", html)
         if name in by_page and 'data-static-story' not in html:
             html = project_page(html, by_page[name], conveyor)
         page.write_text(add_shell(html, name), encoding="utf-8")
