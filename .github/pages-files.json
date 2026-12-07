@@ -148,7 +148,7 @@
   "certificates/data-mastery-public.png": "9f9d99cc5c7f8ce67e056bea38f172c1cd01c3de521b520bc898280a4ccb0a5d",
   "certificates/drone-control-public.png": "58d9634b40c26551edc06d6cae45c8f8494eea5653545c704cd5f32109973257",
   "certificates/home-automation-public.png": "3a33b5f5abf78012bd95cbd9c4f839640c5d86004406dcfd7ea11111c19fbef2",
-  "certificates/index.html": "09fe10370a1f0f268d30c1e4500350db779d7fb05b07a7733daf21ffb0f40162",
+  "certificates/index.html": "651636ee49a8c2a282b63f24e1214644877f720e359f50b56b856800ea9f7528",
   "certificates/msc-embedded-public.png": "205efc218c5bc9a17f3dc8fd96831e35a1fb65011450ffb3c232d08b0dbf30ec",
   "certificates/occupational-safety-public.webp": "68a0f85d564a534f7aca007743758b9e163a0747976da4021a6a75caec24fb1a",
   "certificates/rust-programming-public.png": "0f96e70d58d1422d6dd79a30c62a0a929bb8a9cef87f308a6529b8d717e86145",
@@ -170,7 +170,7 @@
   "hardware/tampere-dual-tft-dashboard/tft-bringup.webp": "64a48f8b2bd5d69f7b759d7b417b7bd85f53a3a58f9936c91e30486aca0b9990",
   "hardware/tampere-dual-tft-dashboard/viewer.css": "670c81e6001662442e3254fae9cc3a00be10693cc0b96be1a0f129164db05fad",
   "hardware/tampere-dual-tft-dashboard/viewer.js": "331ba70975cfaab77bbec18de854614a10e3c688d7ac98f60b87a9c9b0b4fb7d",
-  "index.html": "90c5ae57b916af78e02e9c54110667a2e25868bacecb7b1e8aa977c23e588b17",
+  "index.html": "a9acf5855c51037cda5e4ef5fe9f7bd0df1d6ec35c0be12fae29a0a54e2a0601",
   "index.rsc": "1c91b1c451d96114fe27d272af22dd855264360bcd6ff239f65b001519b0bbda",
   "og.png": "46b1a13ebd00aee24cab0244d1568abe12c2f0620d1c2fd11235d0f64a3f7efc",
   "profile.rsc": "22ca5553c75bc7b24a1f03799bdd0a572bdc88461ef1f9c57b71585747f61061",
@@ -328,5 +328,6 @@
   "archive/gallery-6ac613d5f384.css": "6ac613d5f38453e6c73ee520321751d8ca8bcab23d919fd71fc97d3a9b79cb7e",
   "assets/gallery-58821071d9e2.js": "58821071d9e23bd82260a1f3a6895d70a4a598796d70865fdbbfa03d0a4d9cf2",
   "assets/certificate-frames-75be86866e7d.css": "75be86866e7df849ace018aecdf796cce7264c0b6173a329cad0f777252e2b05",
-  "certificates/pico-2-hardware-design-public.webp": "d5e0e169c58d968112144f3a900471f1901d766d9f62a1cc68ecefdc00da62ce"
+  "certificates/pico-2-hardware-design-public.webp": "d5e0e169c58d968112144f3a900471f1901d766d9f62a1cc68ecefdc00da62ce",
+  "assets/certificate-frames-6acb4192771a.css": "6acb4192771a6c070e0b63570c2106fce7baeda5eede612ca559bd788e889f0d"
 }

@@ -1,0 +1,122 @@
+
+.certificate-gallery {
+  gap: clamp(2.4rem, 6vw, 4.5rem) clamp(1.25rem, 4vw, 3.2rem);
+}
+.certificate-index > span:first-child { display: none; }
+.certificate-index { padding: 0 0 .75rem; }
+.certificate-card, .certificate-display-frame {
+  --frame-wood: repeating-linear-gradient(3deg, #391d14 0 2px, #4a291c 3px 4px, #613421 5px 7px, #422316 8px 11px);
+  --frame-bevel: inset 0 0 0 1px #e6b68478, inset 0 0 0 4px #28160f,
+    inset 0 0 0 6px #9b673b, inset 0 0 0 8px #553623;
+  position: relative;
+  isolation: isolate;
+  border: 1px solid #6c472b;
+  border-radius: .45rem;
+  padding: clamp(.85rem, 2.4vw, 1.7rem);
+  background: linear-gradient(132deg, #e5b18438, #0000 28%, #1c0c06a8 80%), var(--frame-wood);
+  box-shadow: var(--frame-bevel), 0 14px 28px #0006;
+}
+.certificate-card {
+  height: clamp(250px, 30vw, 390px);
+  overflow: visible;
+  cursor: pointer;
+  transition: transform .22s ease-out, box-shadow .22s ease-out;
+}
+.certificate-card img, .certificate-display-frame img {
+  position: relative;
+  z-index: 1;
+  background: #e8dfce;
+  border: 1px solid #241b14;
+  border-radius: .2rem;
+  object-fit: contain;
+}
+.certificate-card .certificate-light {
+  z-index: 2;
+  inset: clamp(.85rem, 2.4vw, 1.7rem);
+  border-radius: .2rem;
+}
+.certificate-enlarge {
+  z-index: 3;
+  bottom: clamp(1.3rem, 3vw, 2.25rem);
+  right: clamp(1.3rem, 3vw, 2.25rem);
+}
+.certificate-caption { height: auto; min-height: 120px; }
+.certificate-card:focus-visible { outline-color: #e6b65c; }
+.certificate-card[data-state="open"], .certificate-display-frame {
+  border-color: #ffda84;
+  box-shadow: var(--frame-bevel), 0 0 0 1px #ffda8466, 0 0 32px #e9a43c74, 0 18px 36px #0008;
+}
+.certificate-modal {
+  isolation: isolate;
+  background: radial-gradient(ellipse at 50% 45%, #47341e 0%, var(--bg) 67%);
+  padding: clamp(1.5rem, 4vw, 3.2rem);
+}
+.certificate-display-frame { margin: .65rem 0; }
+.certificate-display-frame img { display: block; max-height: 64dvh; }
+.certificate-display-frame::before, .certificate-display-frame::after,
+.certificate-card[data-state="open"]::before, .certificate-card[data-state="open"]::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: -1.6rem;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 5% 13%, #fff8cc 0 1.5px, transparent 4px),
+    radial-gradient(circle at 20% 5%, #e8a742 0 1px, transparent 4px),
+    radial-gradient(circle at 39% 4%, #fff1b1 0 1px, transparent 4px),
+    radial-gradient(circle at 67% 5%, #ffe1a0 0 1.5px, transparent 4px),
+    radial-gradient(circle at 91% 8%, #fff8cc 0 1px, transparent 4px),
+    radial-gradient(circle at 98% 43%, #ffd781 0 1px, transparent 4px),
+    radial-gradient(circle at 93% 85%, #ffe6af 0 1.5px, transparent 4px),
+    radial-gradient(circle at 64% 97%, #ffebac 0 1px, transparent 4px),
+    radial-gradient(circle at 12% 92%, #fff6cf 0 1.5px, transparent 4px),
+    radial-gradient(circle at 3% 55%, #ffc765 0 1px, transparent 4px);
+  filter: drop-shadow(0 0 4px #ffca65);
+  animation: certificate-sparkles 2.4s ease-out infinite;
+}
+.certificate-display-frame::after, .certificate-card[data-state="open"]::after {
+  transform: scaleX(-1);
+  animation-delay: -1.15s;
+}
+@keyframes certificate-sparkles {
+  from { opacity: 0; scale: .94; translate: 0 .5rem; }
+  24% { opacity: 1; }
+  72% { opacity: .8; }
+  to { opacity: 0; scale: 1.06; translate: 0 -.5rem; }
+}
+.certificate-display-frame .certificate-light {
+  inset: clamp(.85rem, 2.4vw, 1.7rem);
+  z-index: 2;
+  background: linear-gradient(112deg, transparent 36%, #f5c46c24 49%, #fff8d64f 51%, transparent 65%) 130% 0 / 260% 100% no-repeat;
+  animation: certificate-shimmer 3.8s ease-in-out infinite;
+}
+@keyframes certificate-shimmer {
+  from { background-position: 130% 0; }
+  52%, to { background-position: -65% 0; }
+}
+@media (max-width: 700px) {
+  .certificate-card { height: clamp(230px, 66vw, 370px); }
+  .certificate-display-frame { margin-inline: .2rem; }
+  .certificate-display-frame::before, .certificate-display-frame::after { inset: -.95rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .certificate-card, .certificate-display-frame *, .certificate-display-frame::before,
+  .certificate-display-frame::after, .certificate-card[data-state="open"]::before,
+  .certificate-card[data-state="open"]::after { animation: none; transition: none; }
+}
+
+/* The selected certificate and its controls sit above the fixed navigation. */
+body:has(.certificate-modal) [data-slot="dialog-overlay"] { z-index: 300; }
+.certificate-modal[data-slot="dialog-content"] { z-index: 310; }
+.certificate-display-frame {
+  box-sizing: border-box;
+  width: max-content;
+  max-width: 100%;
+  margin-inline: auto;
+}
+.certificate-display-frame img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 60dvh;
+}
