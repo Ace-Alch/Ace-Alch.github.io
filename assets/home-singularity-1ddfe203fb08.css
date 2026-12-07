@@ -1,0 +1,29 @@
+.portfolio-minimal #singularity-anchor {
+  inset: 12% auto auto 37%;
+  z-index: 0;
+  width: 76%;
+  height: 74%;
+  background: url("/singularity-fallback.webp") center / contain no-repeat;
+  animation: singularity-reveal 800ms ease-out both;
+}
+
+@keyframes singularity-reveal {
+  from { opacity: .7; transform: scale(.98); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@media (max-width: 760px) {
+  .portfolio-minimal #singularity-anchor {
+    inset: auto auto 10px -8%;
+    width: 116%;
+    height: min(390px, 85vw);
+  }
+}
+
+html[data-motion="reduced"] .portfolio-minimal #singularity-anchor {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-minimal #singularity-anchor { animation: none; }
+}

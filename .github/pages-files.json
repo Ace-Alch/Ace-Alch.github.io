@@ -170,7 +170,7 @@
   "hardware/tampere-dual-tft-dashboard/tft-bringup.webp": "64a48f8b2bd5d69f7b759d7b417b7bd85f53a3a58f9936c91e30486aca0b9990",
   "hardware/tampere-dual-tft-dashboard/viewer.css": "670c81e6001662442e3254fae9cc3a00be10693cc0b96be1a0f129164db05fad",
   "hardware/tampere-dual-tft-dashboard/viewer.js": "331ba70975cfaab77bbec18de854614a10e3c688d7ac98f60b87a9c9b0b4fb7d",
-  "index.html": "c89084adad127a7d81f3438262b4b3aa219ddf5d1d4bce293d8a1b5963f5dbe5",
+  "index.html": "a41a39c204a8efe4fd4d03654971750503593f5fdf5f14e4034753c1efa724ab",
   "index.rsc": "1c91b1c451d96114fe27d272af22dd855264360bcd6ff239f65b001519b0bbda",
   "og.png": "46b1a13ebd00aee24cab0244d1568abe12c2f0620d1c2fd11235d0f64a3f7efc",
   "profile.rsc": "22ca5553c75bc7b24a1f03799bdd0a572bdc88461ef1f9c57b71585747f61061",
@@ -317,5 +317,8 @@
   "assets/index-2efff5dd866e.js": "2efff5dd866e6fd497f340f6886138b4402ec22c1f05898569ab047c016d71ce",
   "assets/portfolio-d54abee22556.js": "d54abee22556979814dca68d323c0edab4ad2509318722b2e86d2525019938ce",
   "archive/gallery-b29ba6946f91.js": "b29ba6946f910e64f89e57a96a4a8363c63add3ab699302756966a51737db6c6",
-  "assets/portfolio-bf5004e22c30.js": "bf5004e22c30bdd5e7c9ac148b48f4f7742842b080d8a76a0a5b482a07b208a3"
+  "assets/portfolio-bf5004e22c30.js": "bf5004e22c30bdd5e7c9ac148b48f4f7742842b080d8a76a0a5b482a07b208a3",
+  "assets/site-chrome-69740dba3712.js": "69740dba3712efeefd07a86ac9724000db5d96918b24b7a9067032fdfda68b17",
+  "assets/portfolio-f6ff467dd63b.js": "f6ff467dd63b2dda58130547fcbdb56a6a54468ce476d2f26e9b5f82e8db17e7",
+  "assets/home-singularity-1ddfe203fb08.css": "1ddfe203fb089835744d7c5d4be983a58148178d98ad416c2933131553871163"
 }
