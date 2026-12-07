@@ -60,7 +60,7 @@ def update_imports(html):
 def add_shell(html, path):
     if "__VINEXT_RSC_" in html:
         html = update_imports(html)
-    shared = '<link rel="icon" href="/derafsh-favicon.svg"><link rel="stylesheet" href="/assets/portfolio-unified-2a4f7085bdd4.css"><script defer src="/assets/portfolio-unified.js"></script><script type="module" src="/assets/liquid-optics-e338a61aa01e.mjs"></script>'
+    shared = '<link rel="icon" href="/derafsh-favicon.svg"><link rel="stylesheet" href="/assets/portfolio-glass-a642087be738.css"><script defer src="/assets/portfolio-ui-381a9b5d361b.js"></script><script type="module" src="/assets/portfolio-optics-5505ff2db013.mjs"></script>'
     html = re.sub(r'</head\s*>', lambda tag: shared + tag.group(0), html, count=1, flags=re.I)
     if 'class="header-wrap"' in html:
         return html
