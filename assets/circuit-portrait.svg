@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="840" viewBox="0 0 400 840" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="fade" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#64748b" stop-opacity=".85"/>
+      <stop offset=".54" stop-color="#64748b" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#64748b" stop-opacity=".86"/>
+    </linearGradient>
+    <g id="traces" fill="none" stroke="url(#fade)" stroke-width="1.25">
+      <path d="M10 0v92l20 20v58m-9-147v64l20 20v63m-8-123v33l19 19v76M0 204h46m-46 12h46m-46 12h46M0 240h46"/>
+      <path d="M88 204h32l36-36h49m-117 49h39l37-37h51M88 229h45l37-37h23m-105 49h49l38-38h46"/>
+      <path d="M52 252v48l39 39v50l-50 50v79l30 30v143m-6-439v41l40 39v65l-51 49v64l34 34v197m-9-489v34l41 40v78l-51 49v52l34 34v125"/>
+      <rect x="46" y="185" width="42" height="67" rx="5"/>
+      <rect x="53" y="192" width="28" height="53" rx="2"/>
+      <path d="M60 209h14m-14 8h14m-14 8h9M194 203h24m-71 248h29l30 30h15"/>
+      <circle cx="221" cy="203" r="3"/><circle cx="71" cy="691" r="4"/><circle cx="103" cy="665" r="3"/>
+      <circle cx="221" cy="481" r="3"/><circle cx="52" cy="176" r="3"/><circle cx="41" cy="176" r="3"/><circle cx="30" cy="176" r="3"/>
+    </g>
+  </defs>
+  <use href="#traces"/>
+  <use href="#traces" transform="translate(400 840) rotate(180)" opacity=".83"/>
+</svg>

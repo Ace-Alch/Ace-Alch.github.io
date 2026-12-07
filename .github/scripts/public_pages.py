@@ -60,7 +60,7 @@ def update_imports(html):
 def add_shell(html, path):
     if "__VINEXT_RSC_" in html:
         html = update_imports(html)
-    shared = '<!-- portfolio-shared:start --><link rel="icon" href="/derafsh-favicon.svg"><link rel="stylesheet" href="/assets/portfolio-slate-8eb52c05df05.css"><script defer src="/assets/portfolio-ui-381a9b5d361b.js"></script><script type="module" src="/assets/portfolio-lens-e8f260e8a77c.mjs"></script><!-- portfolio-shared:end -->'
+    shared = '<!-- portfolio-shared:start --><link rel="icon" href="/derafsh-favicon.svg"><link rel="stylesheet" href="/assets/portfolio-slate-497f473cbe7c.css"><script defer src="/assets/portfolio-ui-381a9b5d361b.js"></script><script type="module" src="/assets/portfolio-lens-c4e29b320621.mjs"></script><!-- portfolio-shared:end -->'
     if path == "profile/index.html":
         shared = shared.replace("<!-- portfolio-shared:end -->", '<link rel="modulepreload" href="/assets/education-route-94420c57d192.mjs"><!-- portfolio-shared:end -->')
     if "<!-- portfolio-shared:start -->" in html:

@@ -897,3 +897,51 @@ html .portfolio-minimal .archive-section :is(.archive-count, .archive-meta, .arc
   }
   html .profile-page .profile-code-details { border-color: transparent; background: var(--portfolio-surface); }
 }
+
+/* The generic glass class can otherwise override the dialog's fixed position. */
+html body .mobile-navigation[role="dialog"] {
+  position: fixed !important;
+  inset: 50% auto auto 50% !important;
+  translate: -50% -50%;
+  z-index: 80;
+  max-block-size: min(86vh, 86dvh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+html [data-portable-lens] {
+  isolation: isolate;
+  --glass-filter: blur(2px) saturate(112%);
+}
+html [data-portable-lens-position] { position: relative; }
+.portable-glass-backdrop {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+}
+@media (forced-colors: active) {
+  .portable-glass-backdrop { display: none; }
+}
+@media (max-width: 760px) {
+  html .circuit-backdrop {
+    background: url("/assets/circuit-portrait.svg") center top / 100% 100% no-repeat;
+    opacity: .43;
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+  html .circuit-backdrop > svg { display: none; }
+  html[data-portfolio-shell] body::before,
+  body:has(.header-wrap):not(:has(.circuit-backdrop)) .space-environment.meteor-only::before {
+    background-image: url("/assets/circuit-portrait.svg");
+    background-size: 100% 100%;
+    opacity: .41;
+  }
+  html[data-theme="light"] .circuit-backdrop,
+  html[data-theme="light"][data-portfolio-shell] body::before,
+  html[data-theme="light"] body:has(.header-wrap):not(:has(.circuit-backdrop)) .space-environment.meteor-only::before {
+    opacity: .35;
+  }
+}

@@ -2,7 +2,9 @@
 const root = document.documentElement;
 const chromium = navigator.userAgentData?.brands?.some(entry => entry.brand === 'Chromium') ??
   (/Chrom(?:e|ium)\//.test(navigator.userAgent) && !/CriOS\//.test(navigator.userAgent));
-const supportsLens = chromium && CSS.supports('backdrop-filter', 'url("#portfolio-rim")');
+const phone = matchMedia('(max-width: 760px)');
+const portableRequested = phone.matches && new URLSearchParams(location.search).get('glass') === 'canvas';
+const supportsLens = !portableRequested && chromium && CSS.supports('backdrop-filter', 'url("#portfolio-rim")');
 const quiet = matchMedia('(prefers-reduced-motion: reduce)');
 const markup = [
   ['rail', '.portfolio-bar,.header-wrap .site-nav,.project-chapters,.os-topbar,.os-dock,.mode-strip,.view-bar'],
@@ -231,3 +233,17 @@ document.addEventListener('pointerout', event => {
   reflected = null;
 });
 scan(document.body);
+
+function loadPortable() {
+  if (!phone.matches) return;
+  phone.removeEventListener('change',loadPortable);
+  import('/assets/portfolio-portable-glass-1c998ce9e911.mjs').then(({startPortableGlass})=>startPortableGlass())
+    .catch(error=>console.warn('Portable glass renderer could not load.',error));
+}
+
+if (!supportsLens) {
+  if (phone.matches) {
+    if (document.readyState === 'complete') requestAnimationFrame(loadPortable);
+    else window.addEventListener('load',loadPortable,{once:true});
+  } else phone.addEventListener('change',loadPortable);
+}
