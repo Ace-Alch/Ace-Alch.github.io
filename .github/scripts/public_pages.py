@@ -44,7 +44,7 @@ def portfolio_header():
 </header>"""
 
 
-CLIENT_UPDATES = {"/assets/portfolio-data-CJxOzTH3.js":"/assets/portfolio-data-5a1ddfabf5fa.js","/assets/resume-view-BfNm5tR4.js":"/assets/resume-view-4d6cdd38a582.js"}
+CLIENT_UPDATES = {"/assets/portfolio-data-CJxOzTH3.js":"/assets/portfolio-data-5a1ddfabf5fa.js","/assets/resume-view-BfNm5tR4.js":"/assets/resume-view-4d6cdd38a582.js","/assets/profile-sections-CWgXZz_G.js":"/assets/profile-timeline-b6567079f147.js"}
 
 
 def update_imports(html):
@@ -62,7 +62,7 @@ def add_shell(html, path):
         html = update_imports(html)
     shared = '<!-- portfolio-shared:start --><link rel="icon" href="/derafsh-favicon.svg"><link rel="stylesheet" href="/assets/portfolio-slate-64d037dfdef4.css"><script defer src="/assets/portfolio-ui-381a9b5d361b.js"></script><script type="module" src="/assets/portfolio-lens-f3dec17904a1.mjs"></script><!-- portfolio-shared:end -->'
     if path == "profile/index.html":
-        shared = shared.replace("<!-- portfolio-shared:end -->", '<script type="module" src="/assets/education-drive-9ffc3d21f5ec.mjs"></script><!-- portfolio-shared:end -->')
+        shared = shared.replace("<!-- portfolio-shared:end -->", '<link rel="modulepreload" href="/assets/education-route-7fe258fea5af.mjs"><!-- portfolio-shared:end -->')
     if "<!-- portfolio-shared:start -->" in html:
         return re.sub(r'<!-- portfolio-shared:start -->[\s\S]*?<!-- portfolio-shared:end -->', lambda _: shared, html, count=1)
     html = re.sub(r'</head\s*>', lambda tag: shared + tag.group(0), html, count=1, flags=re.I)
