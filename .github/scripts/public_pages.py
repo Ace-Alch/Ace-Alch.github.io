@@ -44,8 +44,23 @@ def portfolio_header():
 </header>"""
 
 
+CLIENT_UPDATES = {"/assets/portfolio-data-CJxOzTH3.js":"/assets/portfolio-data-5a1ddfabf5fa.js","/assets/resume-view-BfNm5tR4.js":"/assets/resume-view-4d6cdd38a582.js"}
+
+
+def update_imports(html):
+    current = re.search(r'<script type="importmap">(.*?)</script>', html, re.S)
+    values = json.loads(current.group(1)) if current else {}
+    values.setdefault("imports", {}).update(CLIENT_UPDATES)
+    entry = '<script type="importmap">' + json.dumps(values, separators=(",", ":")) + '</script>'
+    if current:
+        return html[:current.start()] + entry + html[current.end():]
+    return html.replace("<head>", "<head>" + entry, 1)
+
+
 def add_shell(html, path):
-    shared = '<link rel="icon" href="/derafsh-favicon.svg"><link rel="stylesheet" href="/assets/portfolio-unified.css"><script defer src="/assets/portfolio-unified.js"></script><script type="module" src="/assets/liquid-optics.mjs"></script>'
+    if "__VINEXT_RSC_" in html:
+        html = update_imports(html)
+    shared = '<link rel="icon" href="/derafsh-favicon.svg"><link rel="stylesheet" href="/assets/portfolio-unified-ae618a95bb96.css"><script defer src="/assets/portfolio-unified.js"></script><script type="module" src="/assets/liquid-optics.mjs"></script>'
     html = re.sub(r'</head\s*>', lambda tag: shared + tag.group(0), html, count=1, flags=re.I)
     if 'class="header-wrap"' in html:
         return html
