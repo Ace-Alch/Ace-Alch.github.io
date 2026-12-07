@@ -785,3 +785,101 @@ html .portfolio-minimal .archive-section :is(.archive-count, .archive-meta, .arc
   .education-cloud::after { height: 75px; }
 }
 @media (prefers-reduced-motion: reduce) { .education-cloud { transition: none; } }
+
+:root {
+  --color-1: #1E293B;
+  --color-1-rgb: 30, 41, 59;
+  --color-1-hsl: 217, 33%, 17%;
+  --color-2: #334155;
+  --color-2-rgb: 51, 65, 85;
+  --color-2-hsl: 215, 25%, 27%;
+  --color-3: #475569;
+  --color-3-rgb: 71, 85, 105;
+  --color-3-hsl: 215, 19%, 35%;
+  --color-4: #64748B;
+  --color-4-rgb: 100, 116, 139;
+  --color-4-hsl: 215, 16%, 47%;
+  --color-5: #94A3B8;
+  --color-5-rgb: 148, 163, 184;
+  --color-5-hsl: 215, 20%, 65%;
+}
+@media screen {
+  html {
+    --palette-paper: color-mix(in srgb, var(--color-5) 9%, white);
+    --palette-wash: color-mix(in srgb, var(--color-5) 21%, white);
+    --palette-lift: color-mix(in srgb, var(--color-5) 64%, white);
+    --palette-shadow: color-mix(in srgb, var(--color-1) 62%, black);
+    --portfolio-bg: var(--color-1);
+    --portfolio-surface: color-mix(in srgb, var(--color-1) 74%, var(--color-2));
+    --portfolio-ink: var(--palette-paper);
+    --portfolio-muted: var(--palette-lift);
+    --portfolio-accent: color-mix(in srgb, var(--color-5) 67%, white);
+    --portfolio-line: color-mix(in srgb, var(--color-5) 26%, transparent);
+    --glass-face: var(--color-1);
+    --glass-ink: var(--portfolio-ink);
+    --glass-edge: var(--color-5);
+    --glass-accent-face: var(--color-3);
+    --glass-selected: var(--color-5);
+    --glass-light: 224 232 243;
+    --glass-shadow: 12 20 33;
+    --control-fill: var(--portfolio-accent);
+    --control-track: color-mix(in srgb, var(--color-5) 42%, transparent);
+    --control-knob: var(--palette-paper);
+    --glass-rgb: 30 41 59;
+  }
+  html[data-theme="light"] {
+    --portfolio-bg: var(--palette-wash);
+    --portfolio-surface: var(--palette-paper);
+    --portfolio-ink: var(--color-1);
+    --portfolio-muted: var(--color-3);
+    --portfolio-accent: var(--color-2);
+    --portfolio-line: color-mix(in srgb, var(--color-4) 27%, transparent);
+    --glass-face: var(--palette-paper);
+    --glass-ink: var(--color-1);
+    --glass-edge: var(--color-4);
+    --glass-accent-face: color-mix(in srgb, var(--color-5) 26%, white);
+    --glass-selected: var(--color-3);
+    --glass-shadow: 51 65 85;
+    --control-fill: var(--color-3);
+    --control-track: color-mix(in srgb, var(--color-4) 30%, transparent);
+    --control-knob: var(--palette-paper);
+    --glass-rgb: 239 242 248;
+  }
+  html, html[data-theme="light"], html[data-portfolio-shell] body, html[data-portfolio-embedded] body {
+    --bg: var(--portfolio-bg);
+    --surface: var(--portfolio-surface);
+    --panel: var(--portfolio-surface);
+    --ink: var(--portfolio-ink);
+    --text: var(--portfolio-ink);
+    --muted: var(--portfolio-muted);
+    --dim: var(--portfolio-muted);
+    --accent: var(--portfolio-accent);
+    --line: var(--portfolio-line);
+  }
+  html .space-environment, html[data-portfolio-shell] body, html[data-portfolio-embedded] body {
+    background: radial-gradient(ellipse at 68% 28%, color-mix(in srgb, var(--color-2) 53%, var(--portfolio-bg)), var(--portfolio-bg) 76%);
+  }
+  html[data-theme="light"] .space-environment,
+  html[data-theme="light"][data-portfolio-shell] body,
+  html[data-theme="light"][data-portfolio-embedded] body {
+    background: radial-gradient(ellipse at 68% 28%, var(--palette-lift), var(--portfolio-bg) 77%);
+  }
+  html .circuit-backdrop { color: var(--color-5); }
+  html .archive-card { --archive-accent: var(--color-4); }
+  html [data-liquid-surface="rail"] :is(.desktop-nav,.portfolio-nav) {
+    background: radial-gradient(ellipse closest-side, #1e293b94, transparent);
+  }
+  html[data-theme="light"] [data-liquid-surface="rail"] :is(.desktop-nav,.portfolio-nav) {
+    background: radial-gradient(ellipse closest-side, #f8fafcba, transparent);
+  }
+  html .education-hint { color: var(--palette-paper); background: rgba(var(--color-1-rgb), .9); }
+  html .education-tree::after { background: rgba(var(--color-1-rgb), .9); }
+  html .education-tree:is(:focus-visible,:hover)::after { background: var(--color-3); }
+  html :is(.education-cloud,.education-dialog) {
+    color: var(--color-1);
+    background: radial-gradient(ellipse at 30% 4%, #fff 21%, var(--palette-paper) 75%, var(--palette-wash));
+  }
+  html .education-cloud time, html .education-dialog p { color: var(--color-3); }
+  html .education-dialog button { color: var(--color-1); background: var(--palette-wash); }
+  html .education-dialog button:focus-visible { outline-color: var(--color-3); }
+}
