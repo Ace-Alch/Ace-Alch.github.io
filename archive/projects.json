@@ -75,7 +75,7 @@
     "title": "Automated Sorting Conveyor",
     "category": "Mechanical design and automation",
     "status": "Prototype",
-    "purpose": "Sort objects by size with a physical conveyor and embedded control.",
+    "purpose": "Follow boxes through color and size detection, timed pushers, and three output lanes.",
     "stack": [
       "Mechanical design",
       "Sensors",
@@ -83,11 +83,11 @@
       "Embedded control"
     ],
     "components": [
-      "Conveyor mechanics",
-      "Size sensing",
-      "Timing logic",
-      "Sorting actuator",
-      "Adjustable conveyor fixture"
+      "Main belt and output conveyors",
+      "Color and size sensing",
+      "Timed pushers",
+      "Collection bins",
+      "Adjustable fixture"
     ],
     "gaps": [
       "CAD assemblies and dimensions",
@@ -98,12 +98,12 @@
     "banner": "/banners/automated-sorting-conveyor.webp",
     "presentation": {
       "style": "machine",
-      "headline": "The belt keeps moving while the decision is made.",
-      "focus": "Follow the handoff from size detection to classification and timed actuation. The timing model lets you change speed and distance.",
-      "name": "System sequence",
-      "label": "Try the model"
+      "headline": "From detection to the right output bin",
+      "focus": "Follow the sensor, track the box, and watch the pusher transfer it.",
+      "name": "Interactive 3D model",
+      "label": "Open demo"
     },
-    "demo": "/apps/project-demo/index.html?project=automated-sorting-conveyor&v=2",
+    "demo": "/apps/conveyor/",
     "repo": "https://github.com/Ace-Alch/automated-sorting-conveyor"
   },
   {

@@ -1,0 +1,81 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a22">
+  <meta name="description" content="Interactive 3D model of a conveyor with color and size sensing, timed pushers, and three output lanes.">
+  <title>Automated Sorting Conveyor | Mehdi Moallemkolaei</title>
+  <link rel="stylesheet" href="./station.css">
+</head>
+<body>
+  <header class="masthead">
+    <a href="/work/automated-sorting-conveyor/">← Project overview</a>
+    <a href="https://github.com/Ace-Alch/automated-sorting-conveyor">Repository ↗</a>
+  </header>
+  <main>
+    <section class="intro">
+      <h1>Automated sorting conveyor</h1>
+      <p>Follow a box from the sensor to its output bin. Change the belt speed to see how travel time changes at each pusher.</p>
+    </section>
+    <div class="workspace">
+      <section class="view" aria-label="Conveyor model">
+        <img id="fallback" src="./overview.webp" alt="Isometric view of the conveyor, sensor gantry, three pushers, and output bins">
+        <div id="viewport" aria-label="Interactive conveyor model. Use arrow keys to rotate and plus or minus to zoom."></div>
+        <div class="view-bar">
+          <div class="view-buttons" aria-label="Camera">
+            <button type="button" data-view="iso" aria-pressed="true">Isometric</button>
+            <button type="button" data-view="top" aria-pressed="false">Plan</button>
+            <button type="button" data-view="sensor" aria-pressed="false">Sensor</button>
+            <button type="button" data-view="pusher" aria-pressed="false">Pusher</button>
+          </div>
+          <div class="view-buttons" aria-label="Zoom">
+            <button type="button" id="zoomOut" aria-label="Zoom out">−</button>
+            <button type="button" id="zoomIn" aria-label="Zoom in">+</button>
+          </div>
+        </div>
+        <div class="view-note" id="view-note">Drag to rotate. Scroll to zoom.</div>
+      </section>
+      <section class="console" aria-label="Conveyor controls">
+        <div class="console-head">
+          <h2>Controls</h2>
+          <span id="run-state" class="state">Ready</span>
+        </div>
+        <div class="control-row">
+          <button type="button" class="primary" id="run">Start</button>
+          <button type="button" id="reset">Reset</button>
+        </div>
+        <label class="speed" for="speed">Belt speed <output id="speed-readout" for="speed">0.90 m/s</output></label>
+        <input id="speed" type="range" min="0.35" max="1.60" value="0.90" step="0.05">
+        <fieldset>
+          <legend>Feed boxes</legend>
+          <div class="feed">
+            <button type="button" data-feed="0"><i class="amber"></i>Small</button>
+            <button type="button" data-feed="1"><i class="cyan"></i>Medium</button>
+            <button type="button" data-feed="2"><i class="violet"></i>Large</button>
+            <button type="button" data-feed="3"><i></i>Unmatched</button>
+          </div>
+          <label class="auto"><input type="checkbox" id="auto" checked> Automatic feed</label>
+        </fieldset>
+        <div class="readout">
+          <h2>Last detection</h2>
+          <p id="detection">Waiting for the first box.</p>
+          <dl class="timing"><dt id="timing-label">Arrival estimate</dt><dd id="estimate">—</dd></dl>
+        </div>
+        <div class="readout">
+          <h2>Output counts</h2>
+          <dl id="counts" class="counts" aria-label="Sorted boxes by lane"></dl>
+        </div>
+        <div class="readout">
+          <h2>Event log</h2>
+          <ol id="events" class="events"></ol>
+        </div>
+      </section>
+    </div>
+    <p class="footnote">Concept reconstruction. The dimensions, speeds, and sorting rules shown here are values for the demonstration.</p>
+    <noscript><p>Enable JavaScript to run the conveyor. The image above shows the model layout.</p></noscript>
+  </main>
+  <script type="module" src="./station.mjs"></script>
+</body>
+</html>

@@ -26,7 +26,7 @@
   "apps/project-demo/models.js": "ccf6ba2df1359226a7ae87a77ce0b0897039f451d97cec82a3a1f2b782b5c614",
   "archive/gallery.css": "754f62cdeb528c620ff75f91373f4b4c10adb9b47a663c8bfa6faa5b79b6c944",
   "archive/gallery.js": "8820ef79df6dddd15ed49dca6e176c12c6ceed4eaaac8728615358343d1835a6",
-  "archive/projects.json": "a17ae1fb84e4b2d5a42280865796bd55a1efe1c4df4f7d2ea191f9b46b89a0fd",
+  "archive/projects.json": "9b2e027eaced66d51828f4dd483511b44ce2b496ebda7daf5faec8cfbdb31c52",
   "assets/Icon-C6gSHICf.js": "fc57954656b212ca51abb42da3d6097c6d8cc1c9dcaa2abb9d0d204a6344cdfe",
   "assets/OrbitControls-BUZL5G69.js": "a077d98a8d6b9bfb607db8e985f73e763f811fec0ee28b0f04ffede793f2185f",
   "assets/circuit-lab-CjI-lI-k.css": "dc0e6ed1c72bbd70dd2a354e616cee07ce2a3791da566adff6f4c97005bb8f24",
@@ -267,7 +267,7 @@
   "work/arc-01/index.html": "aa63a88756198f777eb1eb3f423dc4297caf1744fbef82c91135e0e7eef8a97d",
   "work/arduino-dc-motor-pid/index.html": "913385467979274417350e017503d88fe2fcd685f2c7561df83815d01395b9db",
   "work/arduino-tft-volume-gauge/index.html": "8ed5ee87a25b7b581a729975942ffcda98cc2466d9025132a2027d85e35f8285",
-  "work/automated-sorting-conveyor/index.html": "2c2bc24a49f8f20151b5b24455b9eae9478bd1faa189cfc8425cdde5192083de",
+  "work/automated-sorting-conveyor/index.html": "13a77713bdd9d60ee9af4d8cb4a1232e839e56c0dfb81881da43c43f04c51672",
   "work/clouddrop/index.html": "019e05cf0e7bcb025d64c583bcf78be2be158735deaa4eaadf933773cf61de42",
   "work/cybercity-sensing-communications/index.html": "be4b1c840dfe03fba4fcb9dbc4e8c960f81aecf231ef6817ec2f094aae6bb41f",
   "work/dji-mavic-sim/index.html": "055c7b403a8335609f3057c355fbdaf89c93443848109eccf2980dd6135df0ea",
@@ -307,5 +307,10 @@
   "work/water-purification-automation/index.html": "310c46069b0edbb5be9aaf6f705604ed187e1dc582ef6dd0d6e2aa33ea7e77a2",
   "work/wireless-button-monitor/index.html": "e85c0218958847e451f3f18a9d7a3f6e4694b640b7556f8a287850d5efbba753",
   "workspace.rsc": "20eadf91f6a35a2a0729329e6b821862a0e7f959afc5dfecb1095b7b061e2c2d",
-  "workspace/index.html": "dfcde21832da5f623178657d9055d666abe2746dfb03870240c9a57282ed52b1"
+  "workspace/index.html": "dfcde21832da5f623178657d9055d666abe2746dfb03870240c9a57282ed52b1",
+  "apps/conveyor/index.html": "c6ad5d79cd825251135066622e1d7b6547be8602f8f2d2e15bcd4f75fc2c0384",
+  "apps/conveyor/station.css": "0ae7940512f48724437d43979602dabfe4494585924a130fb3b3fed37d5b424b",
+  "apps/conveyor/station.mjs": "386dc09a100ac1bc93a98729825f8593b6b08d61b0c7141ba93856e1735c024b",
+  "apps/conveyor/machine.mjs": "6aeb673e9300594871f75afc19dfb1fa3c6d2fe08f2f5f7085eb0ecdbc46f64f",
+  "apps/conveyor/overview.webp": "b5b406af373e79e841b7a79540a7529254ff895e07a0eeacdde12d5c30d88458"
 }

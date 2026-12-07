@@ -1,0 +1,42 @@
+
+:root{color-scheme:dark;--base:#101a22;--surface:#172630;--line:#354d5b;--ink:#eff5f5;--muted:#aec3cb;--teal:#7ce6df;font-family:Inter,system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 10% 12%,#1d3340 0,transparent 58%),var(--base);color:var(--ink)}
+a{color:inherit;text-underline-offset:.25em}
+.masthead,main{max-width:1630px;margin:auto;padding-inline:clamp(1rem,3vw,3rem)}
+.masthead{display:flex;justify-content:space-between;gap:1rem;padding-block:1.15rem;border-bottom:1px solid var(--line);font-size:.875rem}
+.intro{padding-block:clamp(1.3rem,4vw,2.7rem) 1.15rem}
+h1{font-size:clamp(2rem,4.4vw,4.1rem);letter-spacing:-.055em;line-height:1.02;margin:0 0 .65rem}
+p{margin:0;line-height:1.55}.intro p,.footnote,.view-note{color:var(--muted)}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) 21rem;gap:1rem}
+.view,.console{border:1px solid var(--line);border-radius:1rem;background:var(--surface);min-width:0}
+.view{position:relative;min-height:clamp(32rem,72vh,59rem);overflow:hidden;background:#1a2934}
+#viewport,#fallback{position:absolute;inset:0;width:100%;height:100%}
+#viewport{touch-action:none}#viewport canvas{display:block;width:100%;height:100%}
+#fallback{object-fit:contain}
+.view-bar{position:absolute;left:.75rem;right:.75rem;top:.75rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.45rem;pointer-events:none}
+.view-buttons{display:flex;flex-wrap:wrap;gap:.35rem;pointer-events:auto}
+.view-note{position:absolute;left:.85rem;bottom:.85rem;padding:.45rem .65rem;border-radius:.45rem;background:#101a22e8;font-size:.76rem;pointer-events:none}
+.console{padding:1rem;display:flex;flex-direction:column;gap:.9rem}
+.console h2{margin:0;font-size:1rem}.console-head,.speed,.timing{display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+.state{color:var(--teal);font-size:.8rem}
+.control-row,.feed{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem}
+button{border:1px solid #536a78;background:#203441;color:var(--ink);border-radius:.5rem;min-height:42px;padding:.42rem .65rem;font:600 .8rem/1.2 inherit;font-family:inherit;cursor:pointer}
+button:hover,button[aria-pressed=true]{border-color:var(--teal);background:#294956}
+button.primary{color:#10262d;background:var(--teal);border-color:var(--teal);font-weight:750}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible, a:focus-visible, input:focus-visible,#viewport:focus-visible{outline:2px solid #9af4ed;outline-offset:3px}
+.speed{font-size:.83rem}output,.timing dd,.counts dd{font-variant-numeric:tabular-nums}output{color:var(--teal)}
+input[type=range]{width:100%;margin:0;accent-color:var(--teal)}
+fieldset{padding:.6rem 0 0;border:0;border-top:1px solid var(--line);margin:0}legend{padding-right:.4rem;font-size:.84rem;font-weight:650}
+.feed button{display:flex;align-items:center;gap:.4rem;text-align:left}
+.feed i,.counts i{display:inline-block;width:.63rem;height:.63rem;border-radius:50%;background:#a1aeb5;flex:none}
+.feed .amber,.counts .amber{background:#e58547}.feed .cyan,.counts .cyan{background:#56c8cd}.feed .violet,.counts .violet{background:#a892ea}
+.auto{display:flex;align-items:center;gap:.45rem;margin-top:.45rem;font-size:.8rem;min-height:32px}.auto input{accent-color:var(--teal)}
+.readout{border-top:1px solid var(--line);padding-top:.7rem}.readout p,.timing,.events{font-size:.8rem;color:var(--muted)}
+.readout h2{margin-bottom:.4rem}.timing{margin:.45rem 0 0}.timing dd{margin:0;color:var(--teal)}
+.counts{display:grid;grid-template-columns:repeat(4,1fr);gap:.25rem;margin:0}.counts > div{background:#102029;border-radius:.45rem;padding:.4rem .3rem;text-align:center}.counts dt{font-size:.68rem}.counts dd{margin:.1rem 0 0;font-size:1rem}.counts i{margin-right:.22rem}
+.events{margin:0;padding:0;list-style:none;min-height:3.75rem}.events li{padding:.15rem 0}
+.footnote{font-size:.83rem;padding-block:1rem 1.6rem}
+@media(max-width:940px){.workspace{grid-template-columns:minmax(0,1fr) 17rem}}
+@media(max-width:740px){.workspace{grid-template-columns:1fr}.view{min-height:clamp(22rem,76vw,34rem)}.console{padding:.85rem}.view-note{font-size:.69rem}.view-bar button{min-height:38px;padding-inline:.45rem}}
