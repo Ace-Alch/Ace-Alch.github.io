@@ -36,190 +36,6 @@
     }
   },
   {
-    "slug": "MasterThesis2026",
-    "title": "CyberCity",
-    "category": "Energy and control",
-    "status": "Master thesis simulation",
-    "purpose": "Study four interconnected DC microgrids with local control, supervisory control and energy sharing.",
-    "stack": [
-      "MATLAB",
-      "Simulink SPS",
-      "DC microgrids",
-      "Energy sharing"
-    ],
-    "components": [
-      "Four DC buses",
-      "Local controllers",
-      "Supervisory controller",
-      "Shared generator",
-      "KPI collection"
-    ],
-    "gaps": [
-      "Final thesis model revision",
-      "MATLAB release and initialization",
-      "Final scenario logs",
-      "Lab prototype scope"
-    ],
-    "demo": "/projects/cybercity/demo/",
-    "presentation": {
-      "style": "research",
-      "headline": "How four DC microgrids share support under stress.",
-      "focus": "The thesis studies local control and supervisory decisions in a four-bus architecture. Read the published study or explore the browser demo.",
-      "name": "Research notebook",
-      "label": "Explore the microgrids"
-    },
-    "banner": "/banners/MasterThesis2026.webp"
-  },
-  {
-    "slug": "Inertia-Control-Studio",
-    "title": "Inertia Control Studio / Pendulum Lab",
-    "category": "Energy and control",
-    "status": "Interactive simulator",
-    "purpose": "Explore one-, two- and three-link cart-pendulum dynamics, swing-up, balancing and tuning.",
-    "stack": [
-      "JavaScript",
-      "Browser",
-      "Control",
-      "Numerical simulation"
-    ],
-    "components": [
-      "Plant dynamics",
-      "Sensor model",
-      "Controller",
-      "Actuator constraints",
-      "Visualization"
-    ],
-    "gaps": [
-      "Independent hardware validation",
-      "Browser and GPU coverage",
-      "Measured plant calibration"
-    ],
-    "banner": "/banners/Inertia-Control-Studio.webp",
-    "demo": "/apps/inertia-lab/",
-    "presentation": {
-      "style": "instrument",
-      "headline": "Change the plant and watch the controller respond.",
-      "focus": "Choose up to three pendulum links, apply a disturbance, and compare the response. The browser solves the model while you interact.",
-      "name": "Lab bench",
-      "label": "Launch the laboratory"
-    }
-  },
-  {
-    "slug": "hypersim-simulink-distribution",
-    "title": "HYPERSIM-to-Simulink Distribution Model",
-    "category": "Energy and control",
-    "status": "Research model",
-    "purpose": "Recreate and troubleshoot a distribution model with PV, battery storage and combined heat and power.",
-    "stack": [
-      "HYPERSIM",
-      "MATLAB",
-      "Simulink SPS",
-      "PV",
-      "BESS",
-      "CHP"
-    ],
-    "components": [
-      "PV generation",
-      "Battery storage",
-      "CHP generation",
-      "Loads",
-      "PCC balance"
-    ],
-    "gaps": [
-      "Approved source-model distribution",
-      "Component parameters",
-      "Conversion assumptions",
-      "Power-balance comparison"
-    ],
-    "demo": "/projects/urban-grid/demo/",
-    "presentation": {
-      "style": "field",
-      "headline": "Rebuild the feeder, then check the point of common coupling.",
-      "focus": "The study brings PV, batteries, CHP, and demand into one Simulink model. The demo lets visitors examine the power balance.",
-      "name": "Field view",
-      "label": "Explore the feeder"
-    },
-    "banner": "/banners/hypersim-simulink-distribution.webp"
-  },
-  {
-    "slug": "microgrid-prototype",
-    "title": "Microgrid Prototype",
-    "purpose": "Explore the sensing, switching and connections in the hardware concept.",
-    "stack": [
-      "Power electronics",
-      "Instrumentation"
-    ],
-    "category": "Energy and control",
-    "status": "Interactive demo",
-    "details": "/projects/microgrid-prototype/info/",
-    "demo": "/projects/microgrid-prototype/demo/",
-    "presentation": {
-      "style": "machine",
-      "headline": "Inspect the physical side of microgrid control.",
-      "focus": "Follow the prototype through sensing, switching, and connection points.",
-      "name": "System sequence",
-      "label": "Inspect the prototype"
-    },
-    "banner": "/banners/microgrid-prototype.webp"
-  },
-  {
-    "slug": "smart-hospital-bed",
-    "title": "Smart Hospital Bed",
-    "category": "Embedded systems",
-    "status": "IoT prototype",
-    "purpose": "Combine patient-related sensing, bed positioning and networked visualization in a prototype.",
-    "stack": [
-      "Arduino Nano 33 BLE",
-      "Raspberry Pi",
-      "MQTT",
-      "Node-RED",
-      "EMG"
-    ],
-    "components": [
-      "Heart-rate and EMG sensors",
-      "Environmental and motion sensors",
-      "Embedded acquisition",
-      "Servo positioning",
-      "Node-RED display"
-    ],
-    "gaps": [
-      "Sensor part numbers",
-      "Pin map and wiring",
-      "Firmware and Node-RED flows",
-      "Calibration and bench results"
-    ],
-    "banner": "/banners/smart-hospital-bed.webp",
-    "demo": "/projects/smart-hospital-bed/demo/",
-    "presentation": {
-      "style": "instrument",
-      "headline": "Read the sensors. See the bed respond.",
-      "focus": "The prototype links bedside sensing, mechanical positioning, and a Node-RED view. The demo shows how these functions fit together.",
-      "name": "Lab bench",
-      "label": "Explore the bed controls"
-    }
-  },
-  {
-    "slug": "circuit-lab",
-    "title": "Circuit Lab",
-    "purpose": "Wire components and run code in an interactive circuit workbench.",
-    "stack": [
-      "Electronics",
-      "Embedded code"
-    ],
-    "category": "Embedded systems",
-    "status": "Interactive demo",
-    "details": "/projects/circuit-lab/info/",
-    "demo": "/apps/circuit-lab/",
-    "presentation": {
-      "style": "instrument",
-      "headline": "Wire a circuit and run embedded code.",
-      "focus": "The browser workbench lets visitors place components, connect a circuit, and examine the behavior.",
-      "name": "Lab bench",
-      "label": "Open the circuit lab"
-    },
-    "banner": "/banners/circuit-lab.webp"
-  },
-  {
     "slug": "nasir-driving-simulator",
     "title": "Nasir Driving Simulator",
     "category": "Mechanical design and research",
@@ -268,7 +84,8 @@
       "Conveyor mechanics",
       "Size sensing",
       "Timing logic",
-      "Sorting actuator"
+      "Sorting actuator",
+      "Adjustable conveyor fixture"
     ],
     "gaps": [
       "CAD assemblies and dimensions",
@@ -284,62 +101,140 @@
       "name": "System sequence",
       "label": "Try the model"
     },
-    "demo": "/apps/project-demo/index.html?project=automated-sorting-conveyor&v=2"
+    "demo": "/apps/project-demo/index.html?project=automated-sorting-conveyor&v=2",
+    "repo": "https://github.com/Ace-Alch/automated-sorting-conveyor"
   },
   {
-    "slug": "bluetooth-hid",
-    "title": "Bluetooth HID Proxy",
-    "purpose": "Explore how an embedded Linux device bridges USB input to Bluetooth.",
+    "slug": "mems-force-sensor",
+    "title": "MEMS Force Sensor",
+    "category": "Engineering",
+    "status": "Simulation",
+    "purpose": "Design and simulate a microscale force sensor.",
     "stack": [
-      "Embedded Linux",
-      "Bluetooth"
-    ],
-    "category": "Embedded systems",
-    "status": "Interactive demo",
-    "details": "/projects/bluetooth-hid/info/",
-    "demo": "/projects/bluetooth-hid/demo/",
-    "presentation": {
-      "style": "network",
-      "headline": "Follow an input event across the bridge.",
-      "focus": "The demo shows how embedded Linux links USB input with a Bluetooth HID output.",
-      "name": "Signal path",
-      "label": "Trace an input event"
-    },
-    "banner": "/banners/bluetooth-hid.webp"
-  },
-  {
-    "slug": "GPU-Accelerated-Satellite-Sim",
-    "title": "GPU-Accelerated Satellite Simulation",
-    "category": "Software and computing",
-    "status": "Team course project",
-    "purpose": "Compare serial, OpenMP and OpenMP plus OpenCL implementations of a gravitational simulation.",
-    "stack": [
-      "C",
-      "OpenMP",
-      "OpenCL",
-      "SDL2",
-      "CMake"
+      "CATIA",
+      "COMSOL",
+      "MEMS",
+      "Multiphysics"
     ],
     "components": [
-      "Satellite state",
-      "Physics update",
-      "Pixel computation",
-      "SDL2 display"
+      "Sensor geometry",
+      "Material model",
+      "Boundary conditions",
+      "Force response"
     ],
     "gaps": [
-      "Raw benchmark timings",
-      "Exact build and hardware settings",
-      "Per-author contribution",
-      "Repeatable speedup calculation"
+      "Native CAD and COMSOL model",
+      "Materials and dimensions",
+      "Mesh convergence",
+      "Sensitivity and operating range"
     ],
-    "banner": "/banners/GPU-Accelerated-Satellite-Sim.webp",
-    "demo": "/apps/exhibits/satellite/",
+    "banner": "/banners/mems-force-sensor.webp",
     "presentation": {
-      "style": "field",
-      "headline": "One orbital workload across three compute paths.",
-      "focus": "Scrub the native C reference trace or read the reports for the separate OpenMP and OpenCL experiments.",
-      "name": "Field view",
-      "label": "Replay the orbital trace"
+      "style": "case-study",
+      "headline": "Design and simulate a microscale force sensor.",
+      "name": "Case study",
+      "label": "View project"
+    }
+  },
+  {
+    "slug": "smart-hospital-bed",
+    "title": "Smart Hospital Bed",
+    "category": "Embedded systems",
+    "status": "IoT prototype",
+    "purpose": "Combine patient-related sensing, bed positioning and networked visualization in a prototype.",
+    "stack": [
+      "Arduino Nano 33 BLE",
+      "Raspberry Pi",
+      "MQTT",
+      "Node-RED",
+      "EMG"
+    ],
+    "components": [
+      "Heart-rate and EMG sensors",
+      "Environmental and motion sensors",
+      "Embedded acquisition",
+      "Servo positioning",
+      "Node-RED display"
+    ],
+    "gaps": [
+      "Sensor part numbers",
+      "Pin map and wiring",
+      "Firmware and Node-RED flows",
+      "Calibration and bench results"
+    ],
+    "banner": "/banners/smart-hospital-bed.webp",
+    "demo": "/projects/smart-hospital-bed/demo/",
+    "presentation": {
+      "style": "instrument",
+      "headline": "Read the sensors. See the bed respond.",
+      "focus": "The prototype links bedside sensing, mechanical positioning, and a Node-RED view. The demo shows how these functions fit together.",
+      "name": "Lab bench",
+      "label": "Explore the bed controls"
+    }
+  },
+  {
+    "slug": "CAD_FPV_Drone",
+    "title": "FPV Quadcopter CAD Design",
+    "category": "Mechanical design and research",
+    "status": "CAD design",
+    "purpose": "Document a quadcopter assembly with parts, drawings and exploded views.",
+    "stack": [
+      "SolidWorks 2022",
+      "Assembly design",
+      "CAD"
+    ],
+    "components": [
+      "Frame parts",
+      "Motor and propeller parts",
+      "Assembly mates",
+      "Exploded view"
+    ],
+    "gaps": [
+      "STEP and STL export evidence",
+      "Materials and fasteners",
+      "Mass properties",
+      "Physical assembly checks"
+    ],
+    "banner": "/banners/CAD_FPV_Drone.webp",
+    "demo": "/apps/exhibits/fpv-assembly/",
+    "presentation": {
+      "style": "drawing",
+      "headline": "Inside the quadcopter assembly.",
+      "focus": "The original SolidWorks drawings show how the frame and propulsion parts fit. The exploded video follows the assembly in motion.",
+      "name": "Design folio",
+      "label": "Open drawings and video"
+    }
+  },
+  {
+    "slug": "dji-mavic-sim",
+    "title": "DJI Mavic Pro Simulation",
+    "category": "Engineering",
+    "status": "Simulation",
+    "purpose": "Model quadcopter dynamics, power components and PID flight control.",
+    "stack": [
+      "MATLAB",
+      "Simulink",
+      "PID",
+      "Dynamics"
+    ],
+    "components": [
+      "Battery",
+      "Motors and propellers",
+      "Rigid-body dynamics",
+      "PID control"
+    ],
+    "gaps": [
+      "MATLAB release and toolbox list",
+      "Parameter initialization",
+      "Reproducible scenario",
+      "Validation against measured flight data"
+    ],
+    "banner": "/banners/dji-mavic-sim.webp",
+    "presentation": {
+      "style": "case-study",
+      "headline": "Model quadcopter dynamics, power components and PID flight control.",
+      "name": "Case study",
+      "label": "View project"
     }
   },
   {
@@ -414,71 +309,134 @@
     "demo": "/apps/exhibits/led-arcade/"
   },
   {
-    "slug": "CAD_FPV_Drone",
-    "title": "FPV Quadcopter CAD Design",
-    "category": "Mechanical design and research",
-    "status": "CAD design",
-    "purpose": "Document a quadcopter assembly with parts, drawings and exploded views.",
+    "slug": "water-purification-automation",
+    "title": "Water Purification Automation Internship",
+    "category": "Engineering",
+    "status": "Internship record",
+    "purpose": "Document work with pumps and sensor-actuator networks in water treatment.",
     "stack": [
-      "SolidWorks 2022",
-      "Assembly design",
-      "CAD"
+      "Pumps",
+      "Sensors",
+      "Actuators",
+      "Automation"
     ],
     "components": [
-      "Frame parts",
-      "Motor and propeller parts",
-      "Assembly mates",
-      "Exploded view"
+      "Process sensing",
+      "Control signals",
+      "Pump operation",
+      "Equipment checks"
     ],
     "gaps": [
-      "STEP and STL export evidence",
-      "Materials and fasteners",
-      "Mass properties",
-      "Physical assembly checks"
+      "Personal task boundaries",
+      "Approved diagrams",
+      "Redacted test records",
+      "Shareable internship report"
     ],
-    "banner": "/banners/CAD_FPV_Drone.webp",
-    "demo": "/apps/exhibits/fpv-assembly/",
     "presentation": {
-      "style": "drawing",
-      "headline": "Inside the quadcopter assembly.",
-      "focus": "The original SolidWorks drawings show how the frame and propulsion parts fit. The exploded video follows the assembly in motion.",
-      "name": "Design folio",
-      "label": "Open drawings and video"
+      "style": "case-study",
+      "headline": "Document work with pumps and sensor-actuator networks in water treatment.",
+      "name": "Case study",
+      "label": "View project"
     }
   },
   {
-    "slug": "PID_StepperMotor",
-    "title": "PID-Controlled Stepper Motor",
-    "category": "Energy and control",
-    "status": "Control demonstrator",
-    "purpose": "Demonstrate PID calculations and live gain adjustment with an Arduino and stepper driver.",
+    "slug": "GPU-Accelerated-Satellite-Sim",
+    "title": "GPU-Accelerated Satellite Simulation",
+    "category": "Software and computing",
+    "status": "Team course project",
+    "purpose": "Compare serial, OpenMP and OpenMP plus OpenCL implementations of a gravitational simulation.",
     "stack": [
-      "Arduino Uno",
-      "L298N",
-      "PID",
-      "C++"
+      "C",
+      "OpenMP",
+      "OpenCL",
+      "SDL2",
+      "CMake"
     ],
     "components": [
-      "Target potentiometer",
-      "Gain potentiometers",
-      "PID calculation",
-      "Step sequence",
-      "Commanded step count"
+      "Satellite state",
+      "Physics update",
+      "Pixel computation",
+      "SDL2 display"
     ],
     "gaps": [
-      "Independent shaft feedback",
-      "Current and thermal checks",
-      "Position limits",
-      "Reproduced tuning measurements"
+      "Raw benchmark timings",
+      "Exact build and hardware settings",
+      "Per-author contribution",
+      "Repeatable speedup calculation"
     ],
-    "banner": "/banners/PID_StepperMotor.webp",
-    "demo": "/apps/exhibits/stepper/",
+    "banner": "/banners/GPU-Accelerated-Satellite-Sim.webp",
+    "demo": "/apps/exhibits/satellite/",
+    "presentation": {
+      "style": "field",
+      "headline": "One orbital workload across three compute paths.",
+      "focus": "Scrub the native C reference trace or read the reports for the separate OpenMP and OpenCL experiments.",
+      "name": "Field view",
+      "label": "Replay the orbital trace"
+    }
+  },
+  {
+    "slug": "Inertia-Control-Studio",
+    "title": "Inertia Control Studio / Pendulum Lab",
+    "category": "Energy and control",
+    "status": "Interactive simulator",
+    "purpose": "Explore one-, two- and three-link cart-pendulum dynamics, swing-up, balancing and tuning.",
+    "stack": [
+      "JavaScript",
+      "Browser",
+      "Control",
+      "Numerical simulation"
+    ],
+    "components": [
+      "Plant dynamics",
+      "Sensor model",
+      "Controller",
+      "Actuator constraints",
+      "Visualization"
+    ],
+    "gaps": [
+      "Independent hardware validation",
+      "Browser and GPU coverage",
+      "Measured plant calibration"
+    ],
+    "banner": "/banners/Inertia-Control-Studio.webp",
+    "demo": "/apps/inertia-lab/",
     "presentation": {
       "style": "instrument",
-      "headline": "Follow the target, commanded position, and coils.",
-      "focus": "Replay three runs of the original Arduino sketch. The position trace counts firmware commands and assumes the motor executes each step.",
+      "headline": "Change the plant and watch the controller respond.",
+      "focus": "Choose up to three pendulum links, apply a disturbance, and compare the response. The browser solves the model while you interact.",
       "name": "Lab bench",
-      "label": "Replay tuning runs"
+      "label": "Launch the laboratory"
+    }
+  },
+  {
+    "slug": "roadcast",
+    "title": "RoadCast",
+    "category": "Software",
+    "status": "Team project",
+    "purpose": "Provide a map-based weather forecast interface with charts, comparisons and forecast views.",
+    "stack": [
+      "Frontend",
+      "Maps",
+      "Charts",
+      "Forecast data"
+    ],
+    "components": [
+      "Forecast data",
+      "Map view",
+      "Comparison views",
+      "Charts"
+    ],
+    "gaps": [
+      "Source repository and framework",
+      "API configuration",
+      "Team credits",
+      "Frontend contribution history"
+    ],
+    "presentation": {
+      "style": "case-study",
+      "headline": "Provide a map-based weather forecast interface with charts, comparisons and forecast views.",
+      "name": "Case study",
+      "label": "View project"
     }
   },
   {
@@ -518,54 +476,67 @@
     "banner": "/banners/shiftfolio.webp"
   },
   {
-    "slug": "telegram-bot",
-    "title": "Telegram Relay",
-    "purpose": "Filter, queue and relay messages through a Telegram automation demo.",
+    "slug": "remote14",
+    "title": "Remote14",
+    "category": "Software",
+    "status": "Shortcuts prototype",
+    "purpose": "Control a personal iPhone through Shortcuts commands, an email receiver and a web controller.",
     "stack": [
-      "Telegram",
+      "iPhone Shortcuts",
+      "Email",
+      "Web controller",
       "Automation"
     ],
-    "category": "Software and computing",
-    "status": "Interactive demo",
-    "details": "/projects/telegram-bot/info/",
-    "demo": "/projects/telegram-bot/demo/",
+    "components": [
+      "Controller draft",
+      "Email message",
+      "Receiver shortcut",
+      "Command engine",
+      "Reply or history"
+    ],
+    "gaps": [
+      "Latest shortcut exports",
+      "Redacted configuration",
+      "Locked-screen tests",
+      "Per-command compatibility"
+    ],
     "presentation": {
-      "style": "network",
-      "headline": "Follow a message from filter to delivery.",
-      "focus": "The demo traces relay decisions through filtering, queueing, and delivery.",
-      "name": "Signal path",
-      "label": "Run the relay demo"
-    },
-    "banner": "/banners/telegram-bot.webp"
+      "style": "case-study",
+      "headline": "Control a personal iPhone through Shortcuts commands, an email receiver and a web controller.",
+      "name": "Case study",
+      "label": "View project"
+    }
   },
   {
-    "slug": "esp32-labs",
-    "title": "ESP32 Labs",
-    "category": "Embedded systems",
-    "status": "Open-source adaptation",
-    "purpose": "Explore the ESP32-S3 through 32 interactive labs, a 3D board model, and a live pinout.",
+    "slug": "clouddrop",
+    "title": "CloudDrop",
+    "category": "Software",
+    "status": "Telegram bot",
+    "purpose": "Share and manage files through a Telegram bot with links, QR codes and expiry controls.",
     "stack": [
-      "ESP32-S3",
-      "React",
-      "TypeScript",
-      "Three.js"
+      "Telegram",
+      "Google Drive",
+      "OAuth",
+      "QR codes"
     ],
     "components": [
-      "Lab simulators",
-      "3D board",
-      "Pinout",
-      "Firmware reader"
+      "Telegram request",
+      "Bot command handling",
+      "Drive storage",
+      "Share link",
+      "Expiry control"
     ],
-    "gaps": [],
+    "gaps": [
+      "Latest source revision",
+      "Dependency file",
+      "Token-free configuration",
+      "OAuth and expiry tests"
+    ],
     "presentation": {
-      "style": "instrument",
-      "headline": "Run an ESP32-S3 lab in your browser.",
-      "focus": "Open the portfolio edition of the open-source bench guide. Try the simulators or explore the pinout and firmware.",
-      "name": "Interactive bench guide",
-      "label": "Open ESP32 Labs"
-    },
-    "demo": "/esp32-labs/",
-    "details": "https://github.com/Ace-Alch/esp32-labs",
-    "banner": "/banners/esp32-labs.webp"
+      "style": "case-study",
+      "headline": "Share and manage files through a Telegram bot with links, QR codes and expiry controls.",
+      "name": "Case study",
+      "label": "View project"
+    }
   }
 ]
