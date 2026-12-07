@@ -18,16 +18,15 @@ const inView = new Set();
 const lenses = new Set();
 const cache = new Map();
 let work = 0;
-let idle = 0;
 
 function profile() {
   const size = parseFloat(getComputedStyle(root).getPropertyValue('--glass-blur'));
   return Number.isFinite(size) ? Math.max(0, Math.min(1, (size - 8) / 35)) : .8;
 }
 
-function lensFor(width, height, radius, depth, power, dispersion) {
+function lensFor(width, height, radius, depth, power) {
   // A bounded texture is enough because only the smooth bevel carries displacement.
-  const scale = Math.min(1, 460 / width, 280 / height);
+  const scale = Math.min(1, 320 / width, 144 / height);
   const canvas = document.createElement('canvas');
   canvas.width = Math.max(2, Math.ceil(width * scale));
   canvas.height = Math.max(2, Math.ceil(height * scale));
@@ -38,6 +37,7 @@ function lensFor(width, height, radius, depth, power, dispersion) {
   const h = height / 2;
   const xStart = w - radius;
   const yStart = h - radius;
+  const band = Math.max(1, Math.min(depth, radius || depth));
   for (let y = 0; y < canvas.height; y++) {
     const dy = (y + .5) * height / canvas.height - h;
     const edgeY = Math.abs(dy) - yStart;
@@ -50,7 +50,6 @@ function lensFor(width, height, radius, depth, power, dispersion) {
       const inset = radius - length - Math.min(0, Math.max(edgeX, edgeY));
       // Glass-HQ's body shader pulls inward along the surface normal with a power ramp.
       // A centered, weak magnification keeps the face continuous where the two curves meet.
-      const band = Math.max(1, Math.min(depth, radius || depth));
       const curved = inset >= 0 ? Math.pow(1 - Math.min(1, inset / band), 2.5) : 0;
       const nx = length ? roundX / length : Number(edgeX >= edgeY);
       const ny = length ? roundY / length : Number(edgeY > edgeX);
@@ -65,25 +64,16 @@ function lensFor(width, height, radius, depth, power, dispersion) {
     }
   }
   context.putImageData(texture, 0, 0);
-  const channel = (scale, id) => '<feDisplacementMap in="SourceGraphic" in2="bevel" xChannelSelector="R" yChannelSelector="G" scale="' + scale + '" result="' + id + '"/>';
-  const mask = (id, index) => {
-    const matrix = Array.from({length: 20}, (_, column) => Number(column === index * 6 || column === 18));
-    return '<feColorMatrix in="' + id + '" type="matrix" values="' + matrix.join(' ') + '" result="' + id + '-color"/>';
-  };
-  const optics = dispersion ?
-    channel(power + dispersion, 'r') + mask('r', 0) +
-    channel(power, 'g') + mask('g', 1) +
-    channel(power - dispersion, 'b') + mask('b', 2) +
-    '<feBlend in="r-color" in2="g-color" mode="screen" result="rg"/><feBlend in="rg" in2="b-color" mode="screen"/>' :
-    channel(power, 'rim');
   const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + width + '" height="' + height + '">' +
     '<filter id="rim" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">' +
     '<feImage x="0" y="0" width="' + width + '" height="' + height + '" preserveAspectRatio="none" href="' +
-    canvas.toDataURL() + '" result="bevel"/>' + optics + '</filter></svg>';
+    canvas.toDataURL() + '" result="bevel"/>' +
+    '<feDisplacementMap in="SourceGraphic" in2="bevel" xChannelSelector="R" yChannelSelector="G" scale="' +
+    power + '"/></filter></svg>';
   return 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '#rim")';
 }
 
-function draw(node, box, material, depthSetting) {
+function draw(node, box, depthSetting) {
   const width = Math.round(box.width);
   const height = Math.round(box.height);
   const shortest = Math.min(width, height);
@@ -92,12 +82,11 @@ function draw(node, box, material, depthSetting) {
     (parseFloat(corner) || 0) * (corner.endsWith('%') ? shortest / 100 : 1)));
   const depth = Math.round(Math.min(32, shortest * .47));
   const power = Math.round(Math.max(depth, radius) * (1.1 + depthSetting * .86));
-  const dispersion = material === 'rail' || material === 'control' ? Math.min(5, power * .1) : 0;
-  const key = [width, height, radius, depth, power, dispersion].join('/');
+  const key = [width, height, radius, depth, power].join('/');
   if (nodes.get(node).key === key && lenses.has(node)) return;
   if (!cache.has(key)) {
     if (cache.size >= 32) cache.delete(cache.keys().next().value);
-    cache.set(key, lensFor(width, height, radius, depth, power, dispersion));
+    cache.set(key, lensFor(width, height, radius, depth, power));
   }
   const lens = cache.get(key);
   if (!lens) return;
@@ -115,22 +104,25 @@ function release(node) {
 
 function reconcile() {
   work = 0;
-  if (root.hasAttribute('data-glass-moving')) return;
   const depth = profile();
+  const viewport = innerHeight;
   const candidates = [...inView].map(node => {
     const {material} = nodes.get(node);
     const box = node.getBoundingClientRect();
-    const priority = {rail: 4, floating: 5, panel: 3, reading: 2, control: 1}[material];
-    return {node, box, material, priority};
+    const priority = node.matches('.site-nav,.portfolio-bar') ? 6 :
+      {rail: 4, floating: 5, panel: 3, reading: 2, control: 1}[material];
+    const distance = Math.max(0, -box.bottom, box.top - viewport);
+    return {node, box, priority, distance};
   }).filter(({box}) => box.width >= 24 && box.height >= 23 &&
-    box.width * box.height <= 350000 && box.bottom > 0 && box.top < innerHeight)
-    .sort((a, b) => b.priority - a.priority || a.box.top - b.box.top);
+    box.width * box.height <= 350000)
+    .sort((a, b) => Number(a.distance > 0) - Number(b.distance > 0) ||
+      b.priority - a.priority || a.distance - b.distance || a.box.top - b.box.top);
   const selected = new Set();
-  for (const {node, box, material} of candidates) {
+  for (const {node, box} of candidates) {
     if (selected.size === (innerWidth < 760 ? 3 : 5)) break;
     if ([...selected].some(parent => parent.contains(node) || node.contains(parent))) continue;
     selected.add(node);
-    draw(node, box, material, depth);
+    draw(node, box, depth);
   }
   for (const node of lenses) {
     if (!selected.has(node)) release(node);
@@ -147,30 +139,40 @@ const observer = supportsLens ? new IntersectionObserver(entries => {
     else inView.delete(target);
   }
   queue();
-}) : null;
+}, {rootMargin:'160px 0px'}) : null;
+const viewportEdges = supportsLens ? new IntersectionObserver(queue) : null;
 const sizes = supportsLens ? new ResizeObserver(queue) : null;
 
-function register() {
+function register(node) {
+  if (nodes.has(node) ||
+    node.matches('[role="switch"],.education-tree,.education-dialog button,.skip-link,.certificate-card,.certificate-enlarge,.certificate-display-frame') ||
+    node.closest('.certificate-display-frame,.certificate-enlarge,.canvas-container,.skill-stage,.view-frame')) return;
+  const [material] = markup.find(([, match]) => node.matches(match));
+  node.dataset.liquidSurface = material;
+  nodes.set(node, {material});
+  observer?.observe(node);
+  viewportEdges?.observe(node);
+  sizes?.observe(node);
+}
+
+function discardDisconnected() {
   for (const node of nodes.keys()) {
     if (node.isConnected) continue;
     observer?.unobserve(node);
+    viewportEdges?.unobserve(node);
     sizes?.unobserve(node);
     inView.delete(node);
     if (lenses.has(node)) release(node);
     nodes.delete(node);
   }
-  document.querySelectorAll(ranges).forEach(updateRange);
-  for (const node of document.querySelectorAll(selector)) {
-    if (nodes.has(node) ||
-      node.matches('[role="switch"],.education-tree,.education-dialog button,.skip-link,.certificate-card,.certificate-enlarge,.certificate-display-frame') ||
-      node.closest('.certificate-display-frame,.certificate-enlarge,.canvas-container,.skill-stage,.view-frame')) continue;
-    const [material] = markup.find(([, match]) => node.matches(match));
-    node.dataset.liquidSurface = material;
-    nodes.set(node, {material});
-    observer?.observe(node);
-    sizes?.observe(node);
-  }
   queue();
+}
+
+function scan(container) {
+  if (container.matches(ranges)) updateRange(container);
+  if (container.matches(selector)) register(container);
+  container.querySelectorAll(ranges).forEach(updateRange);
+  container.querySelectorAll(selector).forEach(register);
 }
 
 function updateRange(input) {
@@ -185,29 +187,31 @@ document.addEventListener('input', ({target}) => {
   if (target instanceof HTMLInputElement && target.matches(ranges)) updateRange(target);
 }, {passive: true});
 
+const additions = new Set();
+let needsCleanup = false;
 let refresh = 0;
-new MutationObserver(() => {
-  if (refresh) return;
-  refresh = requestAnimationFrame(() => { refresh = 0; register(); });
-}).observe(document.body, {childList: true, subtree: true});
+new MutationObserver(records => {
+  for (const {addedNodes, removedNodes} of records) {
+    for (const node of addedNodes) if (node instanceof Element) additions.add(node);
+    for (const node of removedNodes) if (node instanceof Element) needsCleanup = true;
+  }
+  if (refresh || (!additions.size && !needsCleanup)) return;
+  refresh = requestAnimationFrame(() => {
+    refresh = 0;
+    for (const node of additions) if (node.isConnected) scan(node);
+    additions.clear();
+    if (needsCleanup) discardDisconnected();
+    needsCleanup = false;
+  });
+}).observe(document.body, {childList:true, subtree:true});
 
-function moving() {
-  if (!root.hasAttribute('data-glass-moving')) root.setAttribute('data-glass-moving', '');
-  clearTimeout(idle);
-  idle = setTimeout(() => {
-    root.removeAttribute('data-glass-moving');
-    queue();
-  }, 145);
-}
-window.addEventListener('scroll', moving, {passive: true});
-window.addEventListener('portfolio:anchor-jump', moving);
 new MutationObserver(queue).observe(root, {attributes: true, attributeFilter: ['style']});
 
 let reflected;
 let pointer = 0;
 document.addEventListener('pointermove', event => {
   if (event.pointerType === 'touch' || quiet.matches ||
-    root.dataset.motion === 'reduced' || root.hasAttribute('data-glass-moving')) return;
+    root.dataset.motion === 'reduced') return;
   const node = event.target.closest?.('[data-liquid-surface]');
   if (!node) return;
   cancelAnimationFrame(pointer);
@@ -226,4 +230,4 @@ document.addEventListener('pointerout', event => {
   reflected.removeAttribute('data-glass-lit');
   reflected = null;
 });
-register();
+scan(document.body);
