@@ -883,3 +883,21 @@ html .portfolio-minimal .archive-section :is(.archive-count, .archive-meta, .arc
   html .education-dialog button { color: var(--color-1); background: var(--palette-wash); }
   html .education-dialog button:focus-visible { outline-color: var(--color-3); }
 }
+
+@media screen {
+  html .profile-page .profile-intro[data-liquid-surface],
+  html .profile-page .text-link[data-liquid-surface] {
+    background: none !important;
+    box-shadow: none !important;
+  }
+  html .profile-page .career-timeline { display: grid; gap: .75rem; }
+  html .profile-page .career-entry[data-liquid-surface] {
+    border-radius: 1.25rem;
+    padding-inline: clamp(.85rem, 2vw, 1.5rem);
+    background-image:
+      linear-gradient(168deg, rgb(var(--glass-light) / .064), transparent 49%),
+      linear-gradient(176deg, var(--face-core), var(--face-lip)) !important;
+    box-shadow: 0 8px 20px rgb(var(--glass-shadow) / .14) !important;
+  }
+  html .profile-page .profile-code-details { border-color: transparent; background: var(--portfolio-surface); }
+}

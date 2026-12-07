@@ -6,7 +6,7 @@ import{r as e}from"./rolldown-runtime-S-ySWqyJ.js";import{i as t,r as n}from"./f
   const section=timeline.current?.closest('#education');
   if(!section)return;
   let disposed=false,cleanup;
-  import('./education-route-7fe258fea5af.mjs').then(module=>{
+  import('./education-route-94420c57d192.mjs').then(module=>{
     if(!disposed)cleanup=module.mountEducation(section);
   }).catch(error=>console.warn('Education road could not load.',error));
   return ()=>{disposed=true;cleanup?.()};
