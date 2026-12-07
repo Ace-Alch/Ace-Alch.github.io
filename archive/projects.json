@@ -32,7 +32,10 @@
       "name": "Lab bench",
       "label": "Launch the laboratory"
     },
-    "repo": "https://github.com/Ace-Alch/Inertia-Control-Studio"
+    "repo": "https://github.com/Ace-Alch/Inertia-Control-Studio",
+    "summary": [
+      "Compare how a controller swings up and balances up to three linked pendulums. Adjust the model, change the controller settings, and inspect the response plots."
+    ]
   },
   {
     "slug": "tampere-dual-tft-dashboard",
@@ -68,7 +71,10 @@
       "focus": "Explore the first prototype and see how it was wired and programmed.",
       "label": "Rotate the assembly"
     },
-    "assembly": "/work/tampere-dual-tft-dashboard/#assembly"
+    "assembly": "/work/tampere-dual-tft-dashboard/#assembly",
+    "summary": [
+      "Two TFT displays show Nysse departures, the weather, and electricity prices. The project includes the ESP32-S3 wiring, controls, and a 3D assembly you can rotate."
+    ]
   },
   {
     "slug": "automated-sorting-conveyor",
@@ -104,7 +110,10 @@
       "label": "Open demo"
     },
     "demo": "/apps/conveyor/",
-    "repo": "https://github.com/Ace-Alch/automated-sorting-conveyor"
+    "repo": "https://github.com/Ace-Alch/automated-sorting-conveyor",
+    "summary": [
+      "A lab conveyor senses box color and size, then uses belt speed and distance to time three independent pushers. Follow the process in the 3D model."
+    ]
   },
   {
     "slug": "GPU-Accelerated-Satellite-Sim",
@@ -140,7 +149,10 @@
       "name": "Field view",
       "label": "Replay the orbital trace"
     },
-    "repo": "https://github.com/Ace-Alch/GPU-Accelerated-Satellite-Sim"
+    "repo": "https://github.com/Ace-Alch/GPU-Accelerated-Satellite-Sim",
+    "summary": [
+      "The same gravitational workload runs in serial, with OpenMP, and with OpenMP plus OpenCL. Explore the orbit model and the differences between the three compute paths."
+    ]
   },
   {
     "slug": "nasir-driving-simulator",
@@ -174,7 +186,10 @@
       "name": "Research notebook",
       "label": "Read the case study"
     },
-    "repo": "https://github.com/Ace-Alch/nasir-driving-simulator"
+    "repo": "https://github.com/Ace-Alch/nasir-driving-simulator",
+    "summary": [
+      "The bachelor’s thesis compares real and simulated driving behavior. It uses ECU and sensor data to study whether the simulator reproduces measurable aspects of driving."
+    ]
   },
   {
     "slug": "mems-force-sensor",
@@ -207,7 +222,10 @@
       "name": "Case study",
       "label": "View project"
     },
-    "repo": "https://github.com/Ace-Alch/mems-force-sensor"
+    "repo": "https://github.com/Ace-Alch/mems-force-sensor",
+    "summary": [
+      "The project models a microscale sensor for force measurement. Its case study brings together the sensor structure, simulation approach, and available design evidence."
+    ]
   },
   {
     "slug": "smart-hospital-bed",
@@ -244,7 +262,10 @@
       "name": "Lab bench",
       "label": "Explore the bed controls"
     },
-    "repo": "https://github.com/Ace-Alch/smart-hospital-bed"
+    "repo": "https://github.com/Ace-Alch/smart-hospital-bed",
+    "summary": [
+      "The prototype combines bed position controls and connected sensing. The interactive page uses simulated readings to show how the interface responds."
+    ]
   },
   {
     "slug": "CAD_FPV_Drone",
@@ -278,7 +299,10 @@
       "name": "Design folio",
       "label": "Open drawings and video"
     },
-    "repo": "https://github.com/Ace-Alch/CAD_FPV_Drone"
+    "repo": "https://github.com/Ace-Alch/CAD_FPV_Drone",
+    "summary": [
+      "Explore the quadcopter frame, brackets, and component placement in an exploded assembly. The project page also links to the CAD drawings and design evidence."
+    ]
   },
   {
     "slug": "dji-mavic-sim",
@@ -311,7 +335,10 @@
       "name": "Case study",
       "label": "View project"
     },
-    "repo": "https://github.com/Ace-Alch/dji-mavic-sim"
+    "repo": "https://github.com/Ace-Alch/dji-mavic-sim",
+    "summary": [
+      "The model brings together quadcopter dynamics, propulsion, and PID flight control in one simulation. The case study explains the modeling scope and available artifacts."
+    ]
   },
   {
     "slug": "Sounder",
@@ -347,7 +374,10 @@
       "name": "Lab bench",
       "label": "Open signal bench"
     },
-    "repo": "https://github.com/Ace-Alch/Sounder"
+    "repo": "https://github.com/Ace-Alch/Sounder",
+    "summary": [
+      "An ATmega328P produces an audible signal with a variable frequency. The interactive exhibit shows the timer, the output waveform, and the signal path to the sounder."
+    ]
   },
   {
     "slug": "LED-Matrix-Game",
@@ -384,7 +414,10 @@
       "label": "Watch hardware gameplay"
     },
     "demo": "/apps/exhibits/led-arcade/",
-    "repo": "https://github.com/Ace-Alch/LED-Matrix-Game"
+    "repo": "https://github.com/Ace-Alch/LED-Matrix-Game",
+    "summary": [
+      "This game runs on a PYNQ-Z1 LED matrix using C, ARM assembly, and a custom display driver. Play the browser exhibit and explore the display and input logic."
+    ]
   },
   {
     "slug": "water-purification-automation",
@@ -416,7 +449,10 @@
       "name": "Case study",
       "label": "View project"
     },
-    "repo": "https://github.com/Ace-Alch/water-purification-automation"
+    "repo": "https://github.com/Ace-Alch/water-purification-automation",
+    "summary": [
+      "The internship project documents the automation of water-treatment equipment, including pumps and sensor-actuator networks. The project page explains the work and its scope."
+    ]
   },
   {
     "slug": "roadcast",
@@ -448,7 +484,10 @@
       "name": "Case study",
       "label": "View project"
     },
-    "repo": "https://github.com/Ace-Alch/roadcast"
+    "repo": "https://github.com/Ace-Alch/roadcast",
+    "summary": [
+      "RoadCast organizes forecasts around a map. Its views help users compare conditions across places and times before a trip."
+    ]
   },
   {
     "slug": "shiftfolio",
@@ -485,7 +524,10 @@
     },
     "demo": "/apps/project-demo/index.html?project=shiftfolio&v=2",
     "banner": "/banners/shiftfolio.webp",
-    "repo": "https://github.com/Ace-Alch/shiftfolio"
+    "repo": "https://github.com/Ace-Alch/shiftfolio",
+    "summary": [
+      "Shiftfolio converts a photographed shift roster into an editable schedule in Persian or English. The project includes review and calendar export workflows."
+    ]
   },
   {
     "slug": "remote14",
@@ -518,7 +560,10 @@
       "name": "Case study",
       "label": "View project"
     },
-    "repo": "https://github.com/Ace-Alch/remote14"
+    "repo": "https://github.com/Ace-Alch/remote14",
+    "summary": [
+      "Remote14 is a personal iPhone controller built with Shortcuts, an email receiver, and a web dashboard. The project page explains how the commands move through the system."
+    ]
   },
   {
     "slug": "clouddrop",
@@ -551,6 +596,9 @@
       "name": "Case study",
       "label": "View project"
     },
-    "repo": "https://github.com/Ace-Alch/clouddrop"
+    "repo": "https://github.com/Ace-Alch/clouddrop",
+    "summary": [
+      "CloudDrop is a Telegram bot for file sharing and management. It combines Google Drive storage with share links, QR codes, and expiration controls."
+    ]
   }
 ]
