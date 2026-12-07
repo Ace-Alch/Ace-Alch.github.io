@@ -1,30 +1,79 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0c0f12"><title>Automated Sorting Conveyor — Mehdi Moallemkolaei</title><meta name="description" content="Sort boxes by color and size with a sensor, timed pushers, and three output conveyors."><meta property="og:title" content="Automated Sorting Conveyor — Mehdi Moallemkolaei"><meta property="og:description" content="Sort boxes by color and size with a sensor, timed pushers, and three output conveyors."><meta property="og:type" content="website"><meta property="og:image" content="https://ace-alch.github.io/apps/conveyor/overview.webp"><link rel="canonical" href="https://ace-alch.github.io/work/automated-sorting-conveyor/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/atelier/site.css"><link rel="stylesheet" href="/banners/shared.css"><script defer src="/atelier/site.js"></script><link rel="stylesheet" href="/work/project-experience.css"><script defer src="/work/project-experience.js"></script></head><body id="top"><a class="skip" href="#main">Skip to content</a><div class="progress" aria-hidden="true"></div><div class="background" aria-hidden="true"><canvas id="field"></canvas></div><header class="site-nav"><a class="brand" href="/" aria-label="Mehdi Moallemkolaei home"><span class="brand-mark">MM</span><span>MEHDI<br>MOALLEMKOLAEI</span></a><nav class="nav-links" aria-label="Main navigation"><a href="/#projects">Work</a><a class="nav-about" href="/#about">About</a><a class="nav-contact" href="/#contact">Let’s talk ↗</a></nav></header>
-<main id="main">
-  <section class="story-hero">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0c0f12"><title>Automated Sorting Conveyor — Mehdi Moallemkolaei</title><meta name="description" content="Sort boxes by color and size with a sensor, timed pushers, and three output conveyors."><meta property="og:title" content="Automated Sorting Conveyor — Mehdi Moallemkolaei"><meta property="og:description" content="Sort boxes by color and size with a sensor, timed pushers, and three output conveyors."><meta property="og:type" content="website"><meta property="og:image" content="https://ace-alch.github.io/apps/conveyor/overview.webp"><link rel="canonical" href="https://ace-alch.github.io/work/automated-sorting-conveyor/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/atelier/site.css"><link rel="stylesheet" href="/banners/shared.css"><script defer src="/atelier/site.js"></script><link rel="stylesheet" href="/work/conveyor-inline.css"><script type="module" src="/apps/conveyor/station-inline.mjs"></script><!-- portfolio-shared:start --><link rel="icon" href="/derafsh-favicon.svg"><link rel="stylesheet" href="/assets/portfolio-glass-a642087be738.css"><script defer src="/assets/portfolio-ui-381a9b5d361b.js"></script><script type="module" src="/assets/portfolio-optics-5505ff2db013.mjs"></script><!-- portfolio-shared:end --></head><body id="top"><header class="portfolio-header">
+  <div class="portfolio-bar">
+    <a class="portfolio-mark" href="/" aria-label="Mehdi Moallemkolaei, home"><span>m<span>.</span></span><strong>MEHDI<br>MOALLEMKOLAEI</strong></a>
+    <nav class="portfolio-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/#about">About</a><a href="/#projects">Projects</a><a href="/skills/">Skills</a><a href="/certificates/">Certificates</a><a href="/#contact">Contact</a></nav>
+    <div class="portfolio-tools">
+      <details class="portfolio-menu"><summary aria-label="Open navigation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16"/></svg></summary><nav aria-label="Mobile navigation"><a href="/">Home</a><a href="/#about">About</a><a href="/#projects">Projects</a><a href="/skills/">Skills</a><a href="/certificates/">Certificates</a><a href="/#contact">Contact</a></nav></details>
+      <details class="portfolio-settings"><summary aria-label="Appearance settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 17H5m14-10h-9"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg></summary>
+        <div class="portfolio-preferences"><strong>Appearance</strong><label>Theme <select data-portfolio-theme><option value="dark">Dark</option><option value="light">Light</option></select></label><label><input type="checkbox" data-portfolio-motion> Reduce motion</label></div>
+      </details>
+    </div>
+  </div>
+</header><a class="skip" href="#main">Skip to content</a><div class="progress" aria-hidden="true"></div><div class="background" aria-hidden="true"><canvas id="field"></canvas></div>
+<main id="main" class="project-flow">
+  <section class="story-hero" data-static-story>
     <div class="breadcrumbs"><a href="/">HOME</a> / <a href="/#projects">PROJECTS</a> / AUTOMATION</div>
     <h1>Automated Sorting Conveyor</h1>
     <p class="story-lede">A lab conveyor that detects box color and size, tracks its position, and pushes it onto the correct output line.</p>
-    <div class="story-links">
-      <a class="pill primary" href="#interactive">Run the sorting line ↓</a>
-      <a class="text-link" href="https://github.com/Ace-Alch/automated-sorting-conveyor">Repository and design record ↗</a>
+    <div class="story-links"><a class="pill project-repo" href="https://github.com/Ace-Alch/automated-sorting-conveyor">Repository ↗</a></div>
+  </section><nav class="project-chapters" aria-label="On this page"><a href="#interactive">Sorting line</a><a href="#chapter-2">From the sensor to the bin</a><a href="#chapter-3">Project scope</a></nav><section class="project-live section" id="interactive" data-project-chapter><h2>Sorting line</h2><div class="conveyor-live" data-conveyor><div class="workspace"><section class="view" aria-label="Conveyor model">
+        <img id="fallback" src="/apps/conveyor/overview.webp" alt="Isometric view of the conveyor, sensor gantry, three pushers, and output bins">
+        <div id="viewport" aria-label="Interactive conveyor model. Use arrow keys to rotate and plus or minus to zoom."></div>
+        <div class="view-bar">
+          <div class="view-buttons" aria-label="Camera">
+            <button type="button" data-view="iso" aria-pressed="true">Isometric</button>
+            <button type="button" data-view="top" aria-pressed="false">Plan</button>
+            <button type="button" data-view="sensor" aria-pressed="false">Sensor</button>
+            <button type="button" data-view="pusher" aria-pressed="false">Pusher</button>
+          </div>
+          <div class="view-buttons" aria-label="Zoom">
+            <button type="button" id="zoomOut" aria-label="Zoom out">−</button>
+            <button type="button" id="zoomIn" aria-label="Zoom in">+</button>
+          </div>
+        </div>
+        <div class="view-note" id="view-note">Drag to rotate. Use + and − to zoom.</div>
+      </section>
+      <section class="console" aria-label="Conveyor controls">
+        <div class="console-head">
+          <h2>Controls</h2>
+          <span id="run-state" class="state">Ready</span>
+        </div>
+        <div class="control-row">
+          <button type="button" class="primary" id="run">Start</button>
+          <button type="button" id="reset">Reset</button>
+        </div>
+        <label class="speed" for="speed">Belt speed <output id="speed-readout" for="speed">0.90 m/s</output></label>
+        <input id="speed" type="range" min="0.35" max="1.60" value="0.90" step="0.05">
+        <fieldset>
+          <legend>Feed boxes</legend>
+          <div class="feed">
+            <button type="button" data-feed="0"><i class="amber"></i>Small</button>
+            <button type="button" data-feed="1"><i class="cyan"></i>Medium</button>
+            <button type="button" data-feed="2"><i class="violet"></i>Large</button>
+            <button type="button" data-feed="3"><i></i>Unmatched</button>
+          </div>
+          <label class="auto"><input type="checkbox" id="auto" checked> Automatic feed</label>
+        </fieldset>
+        <div class="readout">
+          <h2>Last detection</h2>
+          <p id="detection">Waiting for the first box.</p>
+          <dl class="timing"><dt id="timing-label">Arrival estimate</dt><dd id="estimate">—</dd></dl>
+        </div>
+        <div class="readout">
+          <h2>Output counts</h2>
+          <dl id="counts" class="counts" aria-label="Sorted boxes by lane"></dl>
+        </div>
+        <div class="readout">
+          <h2>Event log</h2>
+          <ol id="events" class="events"></ol>
+        </div>
+      </section>
     </div>
-  </section>
-<section id="interactive" class="project-experience section" aria-label="Automated Sorting Conveyor interactive view">
-  <div class="project-experience-heading">
-    <h2>Run the sorting line</h2>
-    <div class="story-links">
-      <button class="pill primary" type="button" data-experience-start hidden>Start here</button>
-      <a class="pill primary" href="/apps/conveyor/" data-experience-link>Open full screen ↗</a>
-    </div>
-  </div>
-  <div data-experience-stage></div>
-</section>
+    <p class="footnote">Concept reconstruction. The dimensions, speeds, and sorting rules shown here are values for the demonstration.</p>
+    <noscript><p>Enable JavaScript to run the conveyor. The image above shows the model layout.</p></noscript></div></section>
 
-  <div class="story-visual">
-    <a href="/apps/conveyor/"><img src="/apps/conveyor/overview.webp" alt="Isometric view with one main belt, a sensor gantry, three pushers, and output bins" width="1600" height="900" decoding="async"></a>
-  </div>
   <div class="section">
-    <section class="story-section reveal">
+    <section class="story-section" id="chapter-2" data-project-chapter>
       <div><h2>From the sensor to the bin</h2></div>
       <ol class="component-list">
         <li>The sensor station identifies the box color and size.</li>
@@ -33,7 +82,7 @@
         <li>A pusher transfers the box to the output conveyor and it travels to the bin.</li>
       </ol>
     </section>
-    <section class="story-section reveal">
+    <section class="story-section" id="chapter-3" data-project-chapter>
       <div><h2>Project scope</h2></div>
       <div>
         <p>My work covered mechanical design, assembly, coding, and software testing.</p>
@@ -44,3 +93,4 @@
     <div class="story-next"><a href="/#projects">Browse more projects ↗</a></div>
   </div>
 </main><footer class="footer"><span>MEHDI MOALLEMKOLAEI<br>TAMPERE, FINLAND · 2026</span><div class="footer-links"><a href="https://github.com/Ace-Alch">GitHub ↗</a><a href="https://www.linkedin.com/in/mehdi-moallemkolaei">LinkedIn ↗</a><a href="/certificates/">Certificates ↗</a></div></footer><a class="back-top" href="#top" aria-label="Back to top">↑</a><button class="motion-button" type="button" data-motion aria-pressed="false" aria-label="Pause or resume decorative motion">Ⅱ Pause motion</button></body></html>
+
