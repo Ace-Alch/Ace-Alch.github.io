@@ -240,11 +240,23 @@ export function mountExhibit(shell, gallery, projects) {
     const spread=width*.66;
     return {x:arc*spread,y:(1-depth)*height*.33,z:(depth-1)*width*.59,scale:depth,turn:Math.sign(r)*24*(1-face),face};
   }
+  // Project a tilted ring into the scene. The front edge is low and close.
   function ringPose(relative,count) {
     const angle=relative*Math.PI*2/count;
-    const front=(1+Math.cos(angle))*.5;
+    const radial=Math.sin(angle);
+    const depth=Math.cos(angle);
+    const front=(1+depth)*.5;
     const face=ease(clamp(1-Math.abs(relative),0,1));
-    return {x:Math.sin(angle)*width*.36,y:(1-front)*height*.38,z:(front-1)*width*.58,scale:.66+.34*front,turn:clamp(-angle*28,-46,46),face,front};
+    return {
+      x:radial*width*.39,
+      y:(depth*.22-.09)*height,
+      z:(front-1)*Math.min(width*.62,height*1.35),
+      scale:.51+.23*front+.26*face,
+      turn:-radial*43,
+      pitch:(1-front)*11,
+      face,
+      front
+    };
   }
   function paint() {
     frame=0;
@@ -268,10 +280,13 @@ export function mountExhibit(shell, gallery, projects) {
         continue;
       }
       const p=projects?projectPose(r):ringPose(r,filtered.length);
-      panel.style.transform='translate3d('+p.x.toFixed(2)+'px,'+p.y.toFixed(2)+'px,'+p.z.toFixed(2)+'px) rotateY('+p.turn.toFixed(2)+'deg) scale('+p.scale.toFixed(4)+')';
+      const position='translate3d('+p.x.toFixed(2)+'px,'+p.y.toFixed(2)+'px,'+p.z.toFixed(2)+'px)';
+      const yaw=' rotateY('+p.turn.toFixed(2)+'deg)';
+      const pitch=projects?'':' rotateX('+p.pitch.toFixed(2)+'deg)';
+      panel.style.transform=position+yaw+pitch+' scale('+p.scale.toFixed(4)+')';
       panel.style.zIndex=String(1000-Math.round(Math.abs(r)*80));
       panel.style.setProperty('--open',p.face.toFixed(4));
-      panel.style.setProperty('--ring-light',projects?'1':String(.46+.54*p.front));
+      panel.style.setProperty('--ring-light',projects?'1':String(.69+.31*p.front));
       figure.tabIndex=selected===id?0:-1;
       panel.toggleAttribute('data-front',selected===id);
       if(!projects)figure.setAttribute('aria-label',(selected===id?'Open ':'Select ')+cards[id].title);
