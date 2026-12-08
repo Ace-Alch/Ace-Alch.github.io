@@ -945,3 +945,19 @@ html [data-portable-lens-position] { position: relative; }
     opacity: .35;
   }
 }
+
+/* Editorial typography and chapter layout shared with the static portfolio. */
+@media screen {
+ html[data-portfolio-shell] .story-hero h1,
+ html:has(.skills-ecosystem) .profile-title h1 {
+   font-weight:680; letter-spacing:-.075em; line-height:.97;
+   font-size:clamp(2.6rem,6.1vw,6.8rem);
+ }
+ html[data-portfolio-shell] .story-hero .story-lede {max-width:48rem}
+ html[data-portfolio-shell] .story-section {margin-block:clamp(1rem,3vw,2.4rem)}
+ html[data-portfolio-shell] .story-section h2 {letter-spacing:-.055em;line-height:1.04}
+ html[data-portfolio-shell] .story-visual {border-radius:.85rem}
+ html[data-portfolio-shell] .portfolio-bar {border-radius:.55rem}
+ html:has(.skills-ecosystem) .skill-detail-title {letter-spacing:-.04em}
+ html:has(.skills-ecosystem) .skill-groups {gap:.8rem}
+}
