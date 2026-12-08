@@ -7,7 +7,7 @@
     if(!anchor||anchor===mounted||anchor===pending)return;
     pending=anchor;
     try {
-      const {mountExhibit}=await import('/assets/exhibits-121b5f17026e.js');
+      const {mountExhibit}=await import('/assets/exhibits-3acbcd726a93.js');
       if(!anchor.isConnected||pending!==anchor)return;
       const template=document.createElement('template');
       template.innerHTML=sectionMarkup;

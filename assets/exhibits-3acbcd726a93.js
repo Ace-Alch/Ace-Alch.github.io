@@ -47,7 +47,8 @@ export function mountExhibit(shell, gallery, projects) {
     edge.textContent = title;
     const figure = make('button','exhibit-face');
     figure.type='button';
-    figure.setAttribute('aria-label','Open '+title);
+    figure.tabIndex=-1;
+    figure.setAttribute('aria-label',(projects?'Open ':'Select ')+title);
     const image=art.cloneNode(false);
     image.loading='lazy';
     image.decoding='async';
@@ -57,7 +58,7 @@ export function mountExhibit(shell, gallery, projects) {
     figure.append(image);
     panel.append(edge,figure);
     panel.style.setProperty('--binding', ['#25478c','#354a54','#8f533a','#284953','#6e4458'][i%5]);
-    return {panel,figure};
+    return {panel,figure,edge,opacity:-1};
   });
   stage.append(rail,...panels.map(item=>item.panel));
   const noResults = make('p','exhibit-empty','No projects match these filters.');
@@ -111,12 +112,33 @@ export function mountExhibit(shell, gallery, projects) {
   dialog.addEventListener('close',()=>opener?.focus({preventScroll:true}));
 
   let filtered=cards.map((_,i)=>i);
-  let frame=0, step=1, active=0, width=0, height=0, lastActive=-1;
+  let frame=0, step=1, active=0, width=0, height=0, lastActive=-1, frontId=-1;
   let previousOffset=NaN;
-  let pinTop=0;
-  let activeMode=!isQuiet();
-  const viewport=new ResizeObserver(()=>layout());
+  let pinTop=0, origin=0;
+  let activeMode=!isQuiet(), inView=false, geometryDirty=true;
+
+  const visibility=new IntersectionObserver(([entry])=>{
+    inView=entry.isIntersecting;
+    if(inView) invalidate();
+  },{rootMargin:'96px 0px'});
+  visibility.observe(pin);
+  const viewport=new ResizeObserver(invalidate);
   viewport.observe(stage);
+  const main=shell.closest('main');
+  if(main)viewport.observe(main);
+
+  function measure() {
+    geometryDirty=false;
+    pinTop=parseFloat(getComputedStyle(pin).top)||0;
+    origin=shell.getBoundingClientRect().top+scrollY-pinTop;
+    width=stage.clientWidth;
+    height=stage.clientHeight;
+    previousOffset=NaN;
+  }
+  function invalidate() {
+    geometryDirty=true;
+    queue();
+  }
   function layout() {
     activeMode=!isQuiet();
     const available=Math.max(300,innerHeight);
@@ -129,17 +151,13 @@ export function mountExhibit(shell, gallery, projects) {
     gallery.hidden=activeMode;
     if(activeMode) shell.style.setProperty('--exhibit-distance',step*Math.max(0,filtered.length-1)+'px');
     else shell.style.removeProperty('--exhibit-distance');
-    pinTop=parseFloat(getComputedStyle(pin).top)||0;
-    width=stage.clientWidth;
-    height=stage.clientHeight;
-    previousOffset=NaN;
-    queue();
+    invalidate();
   }
 
   function scrollToItem(n, instant=false) {
     if(!filtered.length)return;
-    const top=shell.getBoundingClientRect().top+scrollY-pinTop;
-    window.scrollTo({top:Math.max(0,top + clamp(n,0,filtered.length-1)*step),behavior:instant||isQuiet()?'instant':'smooth'});
+    if(geometryDirty)measure();
+    window.scrollTo({top:Math.max(0,origin+clamp(n,0,filtered.length-1)*step),behavior:instant||isQuiet()?'instant':'smooth'});
   }
   previous.addEventListener('click',()=>scrollToItem(active-1));
   next.addEventListener('click',()=>scrollToItem(active+1));
@@ -207,20 +225,33 @@ export function mountExhibit(shell, gallery, projects) {
     return wrapper;
   }
 
+  const certificateCaption=projects?null:{
+    title:make('h2'),
+    issuer:make('p'),
+    date:make('span')
+  };
+  if(certificateCaption)copy.append(certificateCaption.title,certificateCaption.issuer,certificateCaption.date);
+  let captionAnimation;
   function paintCaption(id) {
     if(lastActive===id)return;
     const direction=lastActive<id?1:-1;
     lastActive=id;
-    const item=cards[id].card;
-    const context=item.querySelector(projects?'.shelf-content':'.certificate-caption');
-    const main=context.cloneNode(true);
-    const actionSet=[];
-    if(projects)actionSet.push(projectInfo(main));
-    if(projects) main.querySelectorAll('.studio-button,.shelf-github').forEach(a=>{actionSet.push(a);a.remove();});
-    copy.replaceChildren(...main.childNodes);
-    links.replaceChildren(...actionSet);
-    if(!isQuiet() && typeof copy.animate==='function')copy.animate([{transform:'translateY('+direction*9+'px)',opacity:.15},{transform:'translateY(0)',opacity:1}],{duration:270,easing:'cubic-bezier(.22,1,.36,1)'});
-    nav.querySelector('.exhibit-index').textContent=String(active+1).padStart(2,'0')+' / '+String(filtered.length).padStart(2,'0');
+    const {card,title}=cards[id];
+    if(projects) {
+      const content=card.querySelector('.shelf-content').cloneNode(true);
+      const actionSet=[projectInfo(content),...content.querySelectorAll('.studio-button,.shelf-github')];
+      actionSet.slice(1).forEach(link=>link.remove());
+      copy.replaceChildren(...content.childNodes);
+      links.replaceChildren(...actionSet);
+    } else {
+      const content=card.querySelector('.certificate-caption');
+      certificateCaption.title.textContent=title;
+      certificateCaption.issuer.textContent=content.querySelector('p')?.textContent??'';
+      certificateCaption.date.textContent=content.lastElementChild.textContent;
+    }
+    captionAnimation?.cancel();
+    if(typeof copy.animate==='function')captionAnimation=copy.animate([{transform:'translateY('+direction*9+'px)',opacity:.15},{transform:'translateY(0)',opacity:1}],{duration:270,easing:'cubic-bezier(.22,1,.36,1)'});
+    indexLabel.textContent=String(active+1).padStart(2,'0')+' / '+String(filtered.length).padStart(2,'0');
     previous.disabled=!active;
     next.disabled=active===filtered.length-1;
   }
@@ -258,41 +289,63 @@ export function mountExhibit(shell, gallery, projects) {
       front
     };
   }
+  function setFront(id, isFront) {
+    if(id<0)return;
+    const {panel,figure}=panels[id];
+    panel.toggleAttribute('data-front',isFront);
+    figure.tabIndex=isFront?0:-1;
+    if(!projects)figure.setAttribute('aria-label',(isFront?'Open ':'Select ')+cards[id].title);
+  }
+
+  function distance(index,offset,count) {
+    const delta=index-offset;
+    return projects?delta:delta-Math.round(delta/count)*count;
+  }
+
   function paint() {
     frame=0;
-    if(!activeMode||!filtered.length||!width||!height)return;
-    const y=shell.getBoundingClientRect().top-pinTop;
-    const offset=clamp(-y/step,0,filtered.length-1);
+    if(!inView||!activeMode||document.hidden||!filtered.length)return;
+    if(geometryDirty)measure();
+    if(!width||!height)return;
+    const count=filtered.length;
+    const offset=clamp((scrollY-origin)/step,0,count-1);
     if(Math.abs(offset-previousOffset)<.0001)return;
     previousOffset=offset;
     active=Math.round(offset);
     const selected=filtered[active];
-    paintCaption(selected);
-    for(let i=0;i<filtered.length;i++){
-      const id=filtered[i];
-      let r=i-offset;
-      if(!projects) r-=Math.round(r/filtered.length)*filtered.length;
-      const {panel,figure}=panels[id];
-      panel.hidden=projects&&Math.abs(r)>7;
-      if(panel.hidden){
-        panel.removeAttribute('data-front');
-        figure.tabIndex=-1;
-        continue;
-      }
-      const p=projects?projectPose(r):ringPose(r,filtered.length);
-      const position='translate3d('+p.x.toFixed(2)+'px,'+p.y.toFixed(2)+'px,'+p.z.toFixed(2)+'px)';
-      const yaw=' rotateY('+p.turn.toFixed(2)+'deg)';
-      const pitch=projects?'':' rotateX('+p.pitch.toFixed(2)+'deg)';
-      panel.style.transform=position+yaw+pitch+' scale('+p.scale.toFixed(4)+')';
-      panel.style.zIndex=String(1000-Math.round(Math.abs(r)*80));
-      panel.style.setProperty('--open',p.face.toFixed(4));
-      panel.style.setProperty('--ring-light',projects?'1':String(.69+.31*p.front));
-      figure.tabIndex=selected===id?0:-1;
-      panel.toggleAttribute('data-front',selected===id);
-      if(!projects)figure.setAttribute('aria-label',(selected===id?'Open ':'Select ')+cards[id].title);
+    if(selected!==frontId) {
+      setFront(frontId,false);
+      setFront(selected,true);
+      frontId=selected;
     }
+    // Depth order changes only when the scroll crosses a half-step.
+    const layerOffset=(Math.floor(offset*2)+.5)*.5;
+    for(let i=0;i<count;i++){
+      const r=distance(i,offset,count);
+      const item=panels[filtered[i]];
+      const {panel,figure,edge}=item;
+      const hidden=projects&&Math.abs(r)>7;
+      if(panel.hidden!==hidden)panel.hidden=hidden;
+      if(hidden)continue;
+      const pose=projects?projectPose(r):ringPose(r,count);
+      const position='translate3d('+pose.x.toFixed(2)+'px,'+pose.y.toFixed(2)+'px,'+pose.z.toFixed(2)+'px)';
+      const yaw=' rotateY('+pose.turn.toFixed(2)+'deg)';
+      const pitch=projects?'':' rotateX('+pose.pitch.toFixed(2)+'deg)';
+      panel.style.transform=position+yaw+pitch+' scale('+pose.scale.toFixed(4)+')';
+      const order=String(100-Math.round(Math.abs(distance(i,layerOffset,count))*4));
+      if(panel.style.zIndex!==order)panel.style.zIndex=order;
+      const opacity=Math.round(1000*(projects?pose.face:.69+.31*pose.front))/1000;
+      if(item.opacity!==opacity) {
+        item.opacity=opacity;
+        figure.style.opacity=opacity;
+        if(projects)edge.style.opacity=1-opacity;
+      }
+    }
+    paintCaption(selected);
   }
-  function queue(){if(!frame)frame=requestAnimationFrame(paint);}
+  function queue(){
+    if(inView&&activeMode&&!document.hidden&&!frame)frame=requestAnimationFrame(paint);
+  }
   const controls=archive?.querySelector('.archive-controls');
   if(controls) {
     controls.hidden=false;
@@ -310,9 +363,9 @@ export function mountExhibit(shell, gallery, projects) {
         card.hidden=!accepts;
         panels[i].panel.hidden=!accepts;
         if(accepts)filtered.push(i);
-        else {
-          panels[i].panel.removeAttribute('data-front');
-          panels[i].figure.tabIndex=-1;
+        else if(i===frontId) {
+          setFront(frontId,false);
+          frontId=-1;
         }
       });
       status.textContent=filtered.length?(filtered.length+' '+(filtered.length===1?'project':'projects')):'No projects match these filters.';
@@ -329,16 +382,20 @@ export function mountExhibit(shell, gallery, projects) {
   }
   addEventListener('scroll',queue,{passive:true});
   addEventListener('resize',layout,{passive:true});
+  document.addEventListener('visibilitychange',invalidate);
   reduced.addEventListener('change',layout);
   const motionObserver=new MutationObserver(layout);
   motionObserver.observe(root,{attributes:true,attributeFilter:['data-motion','class']});
   layout();
   return () => {
     viewport.disconnect();
+    visibility.disconnect();
     motionObserver.disconnect();
     cancelAnimationFrame(frame);
+    captionAnimation?.cancel();
     removeEventListener('scroll',queue);
     removeEventListener('resize',layout);
+    document.removeEventListener('visibilitychange',invalidate);
     reduced.removeEventListener('change',layout);
   };
 }
