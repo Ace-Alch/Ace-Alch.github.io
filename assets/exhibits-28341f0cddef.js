@@ -262,7 +262,11 @@ export function mountExhibit(shell, gallery, projects) {
       if(!projects) r-=Math.round(r/filtered.length)*filtered.length;
       const {panel,figure}=panels[id];
       panel.hidden=projects&&Math.abs(r)>7;
-      if(panel.hidden)continue;
+      if(panel.hidden){
+        panel.removeAttribute('data-front');
+        figure.tabIndex=-1;
+        continue;
+      }
       const p=projects?projectPose(r):ringPose(r,filtered.length);
       panel.style.transform='translate3d('+p.x.toFixed(2)+'px,'+p.y.toFixed(2)+'px,'+p.z.toFixed(2)+'px) rotateY('+p.turn.toFixed(2)+'deg) scale('+p.scale.toFixed(4)+')';
       panel.style.zIndex=String(1000-Math.round(Math.abs(r)*80));
@@ -270,6 +274,7 @@ export function mountExhibit(shell, gallery, projects) {
       panel.style.setProperty('--ring-light',projects?'1':String(.46+.54*p.front));
       figure.tabIndex=selected===id?0:-1;
       panel.toggleAttribute('data-front',selected===id);
+      if(!projects)figure.setAttribute('aria-label',(selected===id?'Open ':'Select ')+cards[id].title);
     }
   }
   function queue(){if(!frame)frame=requestAnimationFrame(paint);}
@@ -281,7 +286,8 @@ export function mountExhibit(shell, gallery, projects) {
     const format=controls.querySelector('[data-format]');
     const status=controls.querySelector('.archive-count');
     function filter(){
-      const wasPinned=shell.getBoundingClientRect().top<pinTop-2;
+      const shelfStart=shell.getBoundingClientRect().top;
+      const atShelf=activeMode && shelfStart < pinTop+60 && pin.getBoundingClientRect().bottom > pinTop;
       const term=query.value.trim().toLocaleLowerCase();
       filtered=[];
       cards.forEach(({card,search},i)=>{
@@ -289,12 +295,16 @@ export function mountExhibit(shell, gallery, projects) {
         card.hidden=!accepts;
         panels[i].panel.hidden=!accepts;
         if(accepts)filtered.push(i);
+        else {
+          panels[i].panel.removeAttribute('data-front');
+          panels[i].figure.tabIndex=-1;
+        }
       });
       status.textContent=filtered.length?(filtered.length+' '+(filtered.length===1?'project':'projects')):'No projects match these filters.';
       noResults.hidden=!!filtered.length;
       lastActive=-1;
       layout();
-      if(wasPinned && activeMode && filtered.length>0)scrollToItem(0,true);
+      if(atShelf && activeMode && filtered.length>0)scrollToItem(0,true);
     }
     controls.addEventListener('submit',e=>e.preventDefault());
     controls.addEventListener('reset',()=>queueMicrotask(filter));
