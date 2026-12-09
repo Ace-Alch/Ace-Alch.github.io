@@ -1,0 +1,23 @@
+.exhibit-projects .exhibit-navigation {flex-wrap:wrap;}
+.project-shelf-ticks {
+  display:flex;
+  align-items:center;
+  gap:clamp(.17rem,.5vw,.42rem);
+  min-height:.8rem;
+  margin-inline-start:.35rem;
+}
+.project-shelf-ticks i {
+  width:clamp(.28rem,.65vw,.55rem);
+  height:2px;
+  border-radius:2px;
+  background:var(--exhibit-muted);
+  opacity:.45;
+}
+.project-shelf-ticks i[data-current] {
+  height:4px;
+  opacity:1;
+  background:var(--exhibit-accent);
+}
+@media (max-width:760px) {
+  .project-shelf-ticks {order:1;flex-basis:100%;margin-inline-start:.25rem;}
+}
