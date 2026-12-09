@@ -1,0 +1,92 @@
+.project-flow .story-section.conveyor-guide {
+  display:block;
+  --step-gap:clamp(.65rem,2vw,1.35rem);
+  --step-node:2.55rem;
+  --step-track:#a6b6cf;
+  --step-surface:color-mix(in srgb,var(--portfolio-surface,#253143) 83%,#94a3b8);
+}
+html[data-theme="light"] .conveyor-guide {
+  --step-track:#5b718e;
+  --step-surface:color-mix(in srgb,var(--portfolio-surface,#f3f5f8) 92%,#64748b);
+}
+.conveyor-guide h2 {margin:0 0 1.65rem;}
+.conveyor-guide .conveyor-steps {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:var(--step-gap);
+  padding:0;
+  margin:0;
+  list-style:none;
+}
+.conveyor-steps > li {
+  position:relative;
+  display:grid;
+  grid-template-rows:auto 1fr;
+  gap:.65rem;
+  min-width:0;
+}
+.conveyor-steps > li:not(:last-child)::after {
+  content:"";
+  position:absolute;
+  pointer-events:none;
+  top:calc(var(--step-node) / 2);
+  left:calc(50% + var(--step-node) / 2 + .26rem);
+  width:calc(100% + var(--step-gap) - var(--step-node) - .52rem);
+  border-top:2px dotted var(--step-track);
+}
+.conveyor-step-node {
+  display:grid;
+  place-items:center;
+  justify-self:center;
+  inline-size:var(--step-node);
+  block-size:var(--step-node);
+  border-radius:50%;
+  color:#18263a;
+  background:#dbe8f9;
+  box-shadow:inset 0 1px 0 #fff,0 3px 12px #0f172a35;
+  font:700 .77rem/1 ui-monospace,monospace;
+}
+.conveyor-step-card {
+  min-width:0;
+  padding:clamp(.8rem,1.6vw,1.2rem);
+  border-radius:.95rem;
+  background:var(--step-surface);
+  color:var(--portfolio-ink);
+  overflow-wrap:anywhere;
+}
+.conveyor-step-card h3 {
+  margin:0 0 .45rem;
+  color:inherit;
+  font-size:clamp(.97rem,1.35vw,1.14rem);
+  line-height:1.28;
+}
+.conveyor-step-card p {
+  margin:0;
+  color:var(--portfolio-muted);
+  font-size:.91rem;
+  line-height:1.53;
+}
+.project-flow .story-section.conveyor-scope {
+  margin-block-start:clamp(2rem,4.5vw,4.75rem);
+}
+@media (max-width:760px) {
+  .conveyor-guide .conveyor-steps {grid-template-columns:1fr;gap:.85rem;}
+  .conveyor-steps > li {
+    grid-template-columns:var(--step-node) minmax(0,1fr);
+    grid-template-rows:auto;
+    gap:.75rem;
+  }
+  .conveyor-steps > li:not(:last-child)::after {
+    top:calc(var(--step-node) + .25rem);
+    left:calc(var(--step-node) / 2);
+    width:0;
+    height:calc(100% + .35rem - var(--step-node));
+    border-top:0;
+    border-left:2px dotted var(--step-track);
+  }
+  .conveyor-step-card {grid-column:2;}
+}
+@media (forced-colors:active) {
+  .conveyor-steps > li:not(:last-child)::after {border-color:CanvasText;}
+  .conveyor-step-node,.conveyor-step-card {border:1px solid CanvasText;}
+}

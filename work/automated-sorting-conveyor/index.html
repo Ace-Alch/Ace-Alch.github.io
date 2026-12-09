@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0c0f12"><title>Automated Sorting Conveyor — Mehdi Moallemkolaei</title><meta name="description" content="Sort boxes by color and size with a sensor, timed pushers, and three output conveyors."><meta property="og:title" content="Automated Sorting Conveyor — Mehdi Moallemkolaei"><meta property="og:description" content="Sort boxes by color and size with a sensor, timed pushers, and three output conveyors."><meta property="og:type" content="website"><meta property="og:image" content="https://ace-alch.github.io/apps/conveyor/overview.webp"><link rel="canonical" href="https://ace-alch.github.io/work/automated-sorting-conveyor/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/atelier/site.css"><link rel="stylesheet" href="/banners/shared.css"><script defer src="/atelier/site.js"></script><link rel="stylesheet" href="/work/conveyor-inline.css"><script type="module" src="/apps/conveyor/station-inline.mjs"></script><!-- portfolio-shared:start --><link rel="icon" href="/assets/portfolio-mark-14281703a8a3.svg"><link rel="stylesheet" href="/assets/portfolio-unified-b97dddf0cad7.css"><script defer src="/assets/portfolio-ui-381a9b5d361b.js"></script><script type="module" src="/assets/portfolio-lens-93ac0ace53f1.mjs"></script><!-- portfolio-shared:end --></head><body id="top"><header class="portfolio-header">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0c0f12"><title>Automated Sorting Conveyor — Mehdi Moallemkolaei</title><meta name="description" content="Sort boxes by color and size with a sensor, timed pushers, and three output conveyors."><meta property="og:title" content="Automated Sorting Conveyor — Mehdi Moallemkolaei"><meta property="og:description" content="Sort boxes by color and size with a sensor, timed pushers, and three output conveyors."><meta property="og:type" content="website"><meta property="og:image" content="https://ace-alch.github.io/apps/conveyor/overview.webp"><link rel="canonical" href="https://ace-alch.github.io/work/automated-sorting-conveyor/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/atelier/site.css"><link rel="stylesheet" href="/banners/shared.css"><script defer src="/atelier/site.js"></script><link rel="stylesheet" href="/work/conveyor-inline.css"><script type="module" src="/apps/conveyor/station-inline.mjs"></script><!-- portfolio-shared:start --><link rel="icon" href="/assets/portfolio-mark-14281703a8a3.svg"><link rel="stylesheet" href="/assets/portfolio-unified-b97dddf0cad7.css"><script defer src="/assets/portfolio-ui-381a9b5d361b.js"></script><script type="module" src="/assets/portfolio-lens-93ac0ace53f1.mjs"></script><!-- portfolio-shared:end --><link rel="stylesheet" href="/work/conveyor-guide-7d0aced93554.css"></head><body id="top"><header class="portfolio-header">
   <div class="portfolio-bar">
     <a class="portfolio-mark" href="/" aria-label="Mehdi Moallemkolaei, home"><span>m<span>.</span></span><strong>MEHDI<br>MOALLEMKOLAEI</strong></a>
     <nav class="portfolio-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/#about">About</a><a href="/#projects">Projects</a><a href="/skills/">Skills</a><a href="/certificates/">Certificates</a><a href="/#contact">Contact</a></nav>
@@ -73,16 +73,15 @@
     <noscript><p>Enable JavaScript to run the conveyor. The image above shows the model layout.</p></noscript></div></section>
 
   <div class="section">
-    <section class="story-section" id="chapter-2" data-project-chapter>
-      <div><h2>From the sensor to the bin</h2></div>
-      <ol class="component-list">
-        <li>The sensor station identifies the box color and size.</li>
-        <li>The controller selects an output line from those measurements.</li>
-        <li>Belt speed and distance determine the arrival estimate.</li>
-        <li>A pusher transfers the box to the output conveyor and it travels to the bin.</li>
+    <section class="story-section conveyor-guide" id="chapter-2" data-project-chapter><h2>From the sensor to the bin</h2>
+      <ol class="conveyor-steps" role="list">
+        <li><span class="conveyor-step-node" aria-hidden="true">01</span><div class="conveyor-step-card"><h3>Detect the box</h3><p>The sensor station identifies the box’s color and size.</p></div></li>
+        <li><span class="conveyor-step-node" aria-hidden="true">02</span><div class="conveyor-step-card"><h3>Select the output</h3><p>The controller uses those measurements to choose an output line.</p></div></li>
+        <li><span class="conveyor-step-node" aria-hidden="true">03</span><div class="conveyor-step-card"><h3>Estimate arrival</h3><p>The controller uses belt speed and distance to estimate when the box will reach the pusher.</p></div></li>
+        <li><span class="conveyor-step-node" aria-hidden="true">04</span><div class="conveyor-step-card"><h3>Transfer to the bin</h3><p>The pusher moves the box onto the selected output conveyor. That conveyor carries it to the bin.</p></div></li>
       </ol>
     </section>
-    <section class="story-section" id="chapter-3" data-project-chapter>
+    <section class="story-section conveyor-scope" id="chapter-3" data-project-chapter>
       <div><h2>Project scope</h2></div>
       <div>
         <p>My work covered mechanical design, assembly, coding, and software testing.</p>
