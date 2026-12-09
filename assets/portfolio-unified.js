@@ -130,3 +130,5 @@
     else addEventListener('load', mount, { once: true });
   }
 })();
+
+import("/assets/portfolio-lens-93ac0ace53f1.mjs").catch(error=>console.warn("Could not load portfolio glass.",error));
