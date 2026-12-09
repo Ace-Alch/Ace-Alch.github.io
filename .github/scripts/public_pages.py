@@ -60,7 +60,7 @@ def update_imports(html):
 def add_shell(html, path):
     if "__VINEXT_RSC_" in html:
         html = update_imports(html)
-    shared = '<!-- portfolio-shared:start --><link rel="icon" href="/assets/portfolio-mark-14281703a8a3.svg"><link rel="stylesheet" href="/assets/portfolio-unified-d091f3b05427.css"><script defer src="/assets/portfolio-ui-381a9b5d361b.js"></script><script type="module" src="/assets/portfolio-lens-6d6d9fd20c3c.mjs"></script><!-- portfolio-shared:end -->'
+    shared = '<!-- portfolio-shared:start --><link rel="icon" href="/assets/portfolio-mark-14281703a8a3.svg"><link rel="stylesheet" href="/assets/portfolio-unified-0e5352094222.css"><script defer src="/assets/portfolio-ui-381a9b5d361b.js"></script><script type="module" src="/assets/portfolio-lens-6d6d9fd20c3c.mjs"></script><!-- portfolio-shared:end -->'
     if path == "profile/index.html":
         shared = shared.replace("<!-- portfolio-shared:end -->", '<link rel="modulepreload" href="/assets/education-route-7502ddb1df54.mjs"><!-- portfolio-shared:end -->')
     if "<!-- portfolio-shared:start -->" in html:
@@ -138,13 +138,6 @@ def project_page(html, record, conveyor):
 def prepare_public_pages(output, deployed_paths):
     records = json.loads((output / "archive/projects.json").read_text(encoding="utf-8"))
     by_page = {f'work/{project["slug"]}/index.html': project for project in records}
-    home = (output / "index.html").read_text(encoding="utf-8")
-    match = re.search(r'<div class="circuit-backdrop"[^>]*>(<svg[\s\S]*?</svg>)</div>', home)
-    if not match:
-        raise ValueError("Missing homepage circuit artwork")
-    circuit = match.group(1).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" color="#426d91" ', 1)
-    (output / "assets/site-circuit.svg").write_text(circuit, encoding="utf-8")
-
     original = (output / "apps/conveyor/index.html").read_text(encoding="utf-8")
     workspace = original.split('<div class="workspace">', 1)[1].split("</main>", 1)[0].strip()
     conveyor = '<div class="conveyor-live" data-conveyor><div class="workspace">' + workspace.replace('src="./overview.webp"', 'src="/apps/conveyor/overview.webp"').replace("Scroll to zoom.", "Use + and − to zoom.") + '</div>'
