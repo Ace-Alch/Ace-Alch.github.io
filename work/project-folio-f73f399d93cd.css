@@ -1,0 +1,45 @@
+.project-flow.project-folio {width:min(94%,1280px);margin-inline:auto;padding-bottom:clamp(2rem,4vw,4rem);}
+.project-folio .project-cover {
+  margin:0;
+  border-radius:clamp(.85rem,2vw,1.4rem);
+  overflow:hidden;
+  background:var(--portfolio-surface,#253143);
+}
+.project-folio .project-cover img {
+  display:block;width:100%;height:auto;
+  max-height:clamp(19rem,60svh,32rem);object-fit:contain;
+}
+.project-folio .portfolio-project-panel.story-section {
+  display:block;margin-block-start:clamp(2.4rem,4.7vw,5rem);
+  padding:clamp(1.05rem,3vw,2.4rem);
+  border-radius:1.2rem;
+  scroll-margin-top:clamp(6.6rem,14svh,9rem);
+}
+.project-folio .portfolio-project-panel > h2 {margin:0 0 .85rem;}
+.project-folio .project-overview h1 {margin:.3rem 0 1rem;font-size:clamp(1.9rem,5vw,4rem);line-height:1.08;overflow-wrap:anywhere;}
+.project-folio .project-overview .section-label {margin:0;}
+.project-folio .portfolio-project-panel p {max-width:76ch;}
+.project-folio .project-tools {
+  display:flex;flex-wrap:wrap;gap:.45rem;
+  margin:.85rem 0 0;padding:0;list-style:none;
+}
+.project-folio .project-tools li {padding:.25rem .55rem;border-radius:.45rem;background:color-mix(in srgb,var(--portfolio-surface) 79%,#94a3b8);color:var(--portfolio-ink);font-size:.83rem;}
+.project-folio .project-blocks {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:.75rem;list-style:none;margin:1.35rem 0;padding:0;}
+.project-folio .project-blocks li {padding:.8rem;border-radius:.85rem;background:color-mix(in srgb,var(--portfolio-surface) 87%,#94a3b8);color:var(--portfolio-ink);font-weight:620;}
+.project-folio figure.project-evidence {max-width:30rem;margin:1.15rem 0 0;}
+.project-folio figure.project-evidence img {width:100%;height:auto;border-radius:.8rem;}
+.project-folio .project-demo .pill {display:inline-flex;margin-top:.4rem;}
+.project-folio .conveyor-live {margin-top:1rem;}
+#project-demo #assembly,#project-details #wiring,#project-details #chapter-2,#project-results #chapter-3,
+#project-demo #interactive {scroll-margin-top:7rem;}
+.project-folio .conveyor-guide {
+  --step-gap:clamp(.65rem,2vw,1.35rem);
+  --step-node:2.55rem;
+  --step-track:#a6b6cf;
+  --step-surface:color-mix(in srgb,var(--portfolio-surface,#253143) 83%,#94a3b8);
+  margin-top:1.55rem;
+}
+html[data-theme="light"] .project-folio .conveyor-guide {
+  --step-track:#5b718e;
+  --step-surface:color-mix(in srgb,var(--portfolio-surface,#f3f5f8) 92%,#64748b);
+}
