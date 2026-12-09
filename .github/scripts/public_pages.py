@@ -44,7 +44,7 @@ def portfolio_header():
 </header>"""
 
 
-CLIENT_UPDATES = {"/assets/portfolio-data-CJxOzTH3.js":"/assets/portfolio-data-5a1ddfabf5fa.js","/assets/resume-view-BfNm5tR4.js":"/assets/resume-view-4d6cdd38a582.js","/assets/profile-sections-CWgXZz_G.js":"/assets/profile-timeline-e352621c0a88.js"}
+CLIENT_UPDATES = {"/assets/portfolio-data-CJxOzTH3.js":"/assets/portfolio-data-5a1ddfabf5fa.js","/assets/resume-view-BfNm5tR4.js":"/assets/resume-view-4d6cdd38a582.js","/assets/profile-sections-CWgXZz_G.js":"/assets/profile-timeline-ca056e75d963.js"}
 
 
 def update_imports(html):
@@ -60,9 +60,9 @@ def update_imports(html):
 def add_shell(html, path):
     if "__VINEXT_RSC_" in html:
         html = update_imports(html)
-    shared = '<!-- portfolio-shared:start --><link rel="icon" href="/assets/portfolio-mark-14281703a8a3.svg"><link rel="stylesheet" href="/assets/portfolio-unified-b97dddf0cad7.css"><script defer src="/assets/portfolio-ui-381a9b5d361b.js"></script><script type="module" src="/assets/portfolio-lens-93ac0ace53f1.mjs"></script><!-- portfolio-shared:end -->'
+    shared = '<!-- portfolio-shared:start --><link rel="icon" href="/assets/portfolio-mark-14281703a8a3.svg"><link rel="stylesheet" href="/assets/portfolio-unified-d091f3b05427.css"><script defer src="/assets/portfolio-ui-381a9b5d361b.js"></script><script type="module" src="/assets/portfolio-lens-6d6d9fd20c3c.mjs"></script><!-- portfolio-shared:end -->'
     if path == "profile/index.html":
-        shared = shared.replace("<!-- portfolio-shared:end -->", '<link rel="modulepreload" href="/assets/education-route-94420c57d192.mjs"><!-- portfolio-shared:end -->')
+        shared = shared.replace("<!-- portfolio-shared:end -->", '<link rel="modulepreload" href="/assets/education-route-7502ddb1df54.mjs"><!-- portfolio-shared:end -->')
     if "<!-- portfolio-shared:start -->" in html:
         return re.sub(r'<!-- portfolio-shared:start -->[\s\S]*?<!-- portfolio-shared:end -->', lambda _: shared, html, count=1)
     html = re.sub(r'</head\s*>', lambda tag: shared + tag.group(0), html, count=1, flags=re.I)
