@@ -1,0 +1,22 @@
+.project-shelf-ticks {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:clamp(.24rem,.65vw,.6rem);
+  min-height:.8rem;
+  margin:.85rem 0 .25rem;
+}
+.project-shelf-ticks[hidden] {display:none;}
+.project-shelf-ticks i {
+  width:clamp(.4rem,.9vw,.75rem);
+  height:2px;
+  border-radius:2px;
+  background:var(--exhibit-muted);
+  opacity:.45;
+}
+.project-shelf-ticks i[data-current] {
+  height:4px;
+  opacity:1;
+  background:var(--exhibit-accent);
+}
